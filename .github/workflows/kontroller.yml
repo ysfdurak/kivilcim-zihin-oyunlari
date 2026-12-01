@@ -9,7 +9,7 @@ permissions:
 jobs:
   kontrol:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -26,3 +26,7 @@ jobs:
         run: pip install playwright==1.*
       - name: Güncelleme akışı ve kayıtların korunması (Chrome)
         run: python3 tests/sw_guncelleme_test.py "$(which google-chrome)"
+      - name: Erişilebilirlik taraması (axe-core, 50 oyun × masaüstü/telefon)
+        run: |
+          npm install --no-save --prefix /tmp/axe axe-core@4.14.1
+          python3 tests/erisilebilirlik_test.py "$(which google-chrome)" /tmp/axe/node_modules/axe-core/axe.min.js

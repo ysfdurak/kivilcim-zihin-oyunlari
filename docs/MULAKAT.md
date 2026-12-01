@@ -39,3 +39,18 @@ Oyun sayısını artırmak yerine daha az oyunu daha iyi dengelemeye odaklanırd
 
 ---
 Son güncelleme: 19 Kasım 2026.
+
+## Erişilebilirlik nasıl doğrulanıyor? (denetim GH-028)
+
+`tests/erisilebilirlik_test.py` siteyi yerelde açar, gerçek Chrome'da ana sayfayı ve 50 oyunun ilk turunu
+masaüstü (1280 px) ve telefon (390 px) genişliğinde axe-core ile WCAG 2 A/AA kurallarına göre tarar; ayrıca yatay
+taşmayı ve oyun ekranında klavyeyle odaklanılacak öğe olup olmadığını denetler. CI'da her PR'da çalışır.
+
+İlk taramada bulunanlar ve yapılanlar:
+- **Renk karşıtlığı (27 oyun):** koyu oyun yüzeyinde (#0d1c2a) ikincil metinler 3,4:1 civarındaydı; 4,5:1'in
+  üstüne çıkacak şekilde aynı ton korunarak açıldı. Açık zeminli parçalarda (akış şeritleri, sayı taşları) metin koyulaştırıldı.
+- **İç içe etkileşim (Rota, Safari):** odaklanabilir düğümler `role="img"` taşıyan SVG içindeydi; ekran okuyucu
+  bunları göremiyordu. Etkileşimli haritalarda rol `group` yapıldı.
+
+Sınır: tarama her oyunun yalnız ilk turunu görür; sonraki turlarda rastgele çıkan renk/öğe birleşimleri için
+tarama iki kez çalıştırılarak denendi. Ekran okuyucuyla (TalkBack) elle bir oyun oynamak hâlâ değerli bir ek test.
