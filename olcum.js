@@ -6,14 +6,18 @@
   var k = (window.olcumKuyruk = window.olcumKuyruk || []);
   k.push(['ekran', 'home']);
   // Ekranlar adres değiştirmeden navigate() ile açılır; her geçiş ölçüme ekran olarak bildirilir.
-  var gercek = window.navigate;
-  if (typeof gercek === 'function') {
-    window.navigate = function (p) {
-      var r = gercek.apply(this, arguments);
-      if (typeof p === 'string') (window.olcumKuyruk = window.olcumKuyruk || []).push(['ekran', p]);
-      return r;
-    };
-  }
+  var ekran = function (ad) { (window.olcumKuyruk = window.olcumKuyruk || []).push(['ekran', ad]); };
+  var oyunda = function () { try { return typeof active !== 'undefined' && !!active; } catch (e) { return false; } };
+  var sarmala = function (ad, sonra) {
+    var gercek = window[ad];
+    if (typeof gercek !== 'function') return;
+    window[ad] = function () { var once = oyunda(); var r = gercek.apply(this, arguments); sonra(arguments, once); return r; };
+  };
+  // Sayfa değişimi. Oyun açıkken navigate yalnız oyundan çıkar, sayfa değişmez: o durumda exitGame bildirir.
+  sarmala('navigate', function (a, once) { if (!once && typeof a[0] === 'string') ekran(a[0]); });
+  // Oyun süresi, oyunun açıldığı sayfaya (Bugün, Kütüphane) yazılmasın diye ayrı "oyun" ekranına gider.
+  sarmala('beginGame', function () { if (oyunda()) ekran('oyun'); });
+  sarmala('exitGame', function () { try { if (!oyunda() && typeof page === 'string') ekran(page); } catch (e) {} });
   var s = document.createElement('script');
   s.src = 'https://olcum.ysfdurak.com/olcum.js';
   s.defer = true;

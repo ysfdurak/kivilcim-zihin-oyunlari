@@ -1,7 +1,7 @@
 // Resolve assets against the installation scope, including GitHub Pages project paths.
 const scope = new URL(self.registration.scope);
 const cachePrefix = `kivilcim:${scope.pathname}:`;
-const cacheName = `${cachePrefix}9fd3f54a8bbe`;
+const cacheName = `${cachePrefix}1e7f8ae3301f`;
 const shell = scope.href;
 const index = new URL('index.html', scope).href;
 const shellUrls = new Set([shell, index]);
