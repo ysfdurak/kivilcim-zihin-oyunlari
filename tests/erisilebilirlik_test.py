@@ -48,7 +48,7 @@ def main():
         with sync_playwright() as p:
             t = p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
             for ad, gen, yuk in (('masaüstü', 1280, 800), ('telefon', 390, 844)):
-                b = t.new_context(viewport={'width': gen, 'height': yuk}, reduced_motion='reduce')
+                b = t.new_context(viewport={'width': gen, 'height': yuk}, reduced_motion='reduce', bypass_csp=True)  # axe satır içi betikle eklenir; uygulamanın CSP'si artık 'unsafe-inline' içermiyor
                 s = b.new_page()
                 s.goto(url, wait_until='networkidle')
                 s.evaluate("() => { try { document.querySelectorAll('dialog[open]').forEach(d => d.close()); } catch {} }")
