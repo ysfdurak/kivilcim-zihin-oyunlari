@@ -218,3 +218,7 @@ dialog details.customize[open]{padding-bottom:12px}
 #playView #plusNote,#playView .powerSummary{color:#9fb6c2}
 #playView .flowLane span,#playView .flowLane small{color:#4f5a3f}
 #playView .powerSummary b{color:#b9d39a}
+
+/* Ekran okuyucu metni: görseldeki süs harfleri (K-E-L-İ-M) adı bozmasın (axe label-content-name-mismatch, Aralık 2026) */
+.srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gameArt>span[aria-hidden]{display:block;height:100%}
