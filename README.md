@@ -121,3 +121,13 @@ Released under [PolyForm Shield 1.0.0](LICENSE.md). The source is available, but
 - Third-party components keep their own licences.
 
 Using it in your organisation? I'd be glad to hear from you: I can help with setup and look at your organisation's needs together. Contact: contact@ysfdurak.com
+
+## Kurumda kurulum
+
+Tarayıcıda çalışır; kurum ağındaki herhangi bir web sunucusuna (IIS, nginx) kopyalanması yeter, sunucu programı ya da
+veritabanı gerekmez. Kurum paketinde kullanım ölçümü yoktur. Adımlar ve BT için "veri nerede, dışarıya ne gider"
+tablosu: [KURULUM.md](KURULUM.md) · paketler: [Sürümler](https://github.com/ysfdurak/kivilcim-zihin-oyunlari/releases).
+Kurumunuzda kullanıyorsanız haber verirseniz sevinirim: iletisim@ysfdurak.com
+
+**Organisation install:** runs in the browser; copy the release package to any internal web server. See
+[KURULUM.md](KURULUM.md) (English summary at the end).
