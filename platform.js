@@ -41,3 +41,9 @@ ui=function(...args){platformRender(...args);const a=active;if(!a||a.game.kind!=
 
 /* Adres parametreleri: paylaşılabilir oyun bağlantıları ve uygulama kısayolları. */
 (function(){let p;try{p=new URLSearchParams(location.search)}catch(e){return}const game=p.get('oyun'),daily=p.get('gunluk'),pageName=p.get('sayfa');if(!game&&!daily&&!pageName)return;try{history.replaceState(null,'',location.pathname)}catch(e){}if(pageName==='oyunlar')navigate('games');else if(pageName==='yolculuk')navigate('progress');if(daily)setTimeout(startDaily,50);else if(game&&GAMES.some(g=>g.id===game))setTimeout(()=>openGame(game),50)})();
+
+/* Geri bildirim ver (resmî adres dışında: kurum kurulumu, yerel kopya). Ağ isteği göndermeyen şablon (geri-bildirim.js)
+   köşe düğmesi olmadan yüklenir (data-dugme="yok"); telefonda köşe düğmesi alt menüdeki Favorilerim'in üstüne biniyordu.
+   Pencere alt bilgideki düğmeden açılır. Düğme yalnız şablon açıkken görünür; resmî adreste ortak ölçümün düğmesi var. */
+function geriBildirimAc(){if(window.geriBildirim&&!window.geriBildirim.kapali)window.geriBildirim.ac()}
+document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('geriBildirimDugme');if(b&&window.geriBildirim&&!window.geriBildirim.kapali)b.hidden=false});
