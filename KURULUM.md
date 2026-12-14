@@ -37,6 +37,7 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 | Sunucuya veri yazılır mı? | Hayır. Web sunucusu yalnız dosyaları verir. |
 | Dışarıya ne gider? | Kurum paketinde **ortak kullanım ölçümü, sayaç ve yorum betikleri çıkarılmıştır**. Sayfaların bağlandığı dış adresler pakette `DIS-BAGLANTILAR.md` dosyasında listelenir; liste boşsa uygulama tamamen kurum ağında çalışır. |
 | Güncelleme nasıl gelir? | Kendiliğinden gelmez. Yeni sürüm [Sürümler](https://github.com/ysfdurak/kivilcim-zihin-oyunlari/releases) sayfasından indirilip klasörün üzerine kopyalanır. |
+| Geri bildirim? | Alt bilgide **Geri bildirim ver** düğmesi var; ağ isteği göndermez, kullanıcının kendi e-posta programını açar (boşsa iletisim@ysfdurak.com). Kendi adresinize yönlendirmek için `index.html`'deki `<meta name="geri-bildirim" …>` etiketine `data-adres="oyun-sorumlusu@kurum.example"` ekleyin (GitHub düğmesi ve geliştirici adresi gizlenir); kapatmak için `data-kapali` ekleyin. Uygulama çevrimdışı çalışmak için `index.html`'i tarayıcıda saklar: değişikliğin kullanıcılara ulaşması için `sw.js`'in 4. satırındaki önbellek adının sonuna bir ek yazın (ör. ters tırnak içindeki kodun sonuna `-kurum1`); açık sayfalarda "Yeni sürüm hazır" çıkar. |
 | Kullanıcı hesabı? | Yok; uygulamayı açan herkes kullanır. Erişimi web sunucusunda (Windows kimlik doğrulaması, iç ağ kısıtı) sınırlayın. |
 
 ## 4. Kullanıyorsanız haber verin (isteğe bağlı)
