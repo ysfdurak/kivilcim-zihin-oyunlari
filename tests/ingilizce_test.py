@@ -12,7 +12,9 @@ from playwright.sync_api import sync_playwright
 KOK = pathlib.Path(__file__).resolve().parent.parent
 BASE = 'https://ysfdurak.github.io/kivilcim-zihin-oyunlari/'
 JS = (KOK / 'tools/i18n/gorunen_turkce.js').read_text(encoding='utf-8')
-IZIN = ['Kıvılcım', 'kıvılcım', 'İpek', 'Ece', 'Mert', 'Deniz', 'Ada', 'Can', 'Bora', 'Cem', 'Duru', 'Efe', 'İ', 'Türkçe', '₺']  # İ: İpek'in baş harfi (kişi simgesi)
+# Özel adlar. Kısa kişi adları (Can, Ada…) buraya yazılmaz: izin metinden çıkarılarak uygulanır, "Canal" içindeki
+# "Can" silinince geriye Türkçe "al" kalıp yanlış alarm veriyordu. Türkçe harfsiz adlar zaten Türkçe sayılmaz.
+IZIN = ['Kıvılcım', 'kıvılcım', 'İpek', 'İ', 'Türkçe', '₺']  # İ: İpek'in baş harfi (kişi simgesi)
 
 
 def yol(r):
@@ -41,8 +43,11 @@ def main():
         s.goto(BASE + '?lang=en')
         s.wait_for_timeout(1500)
 
+        # İngilizce sözcük takımı oyun verisidir; "HAT" gibi Türkçe katalogda da geçen sözcükler yanlış alarm vermesin
+        izin = IZIN + s.evaluate("[...Object.values(SOZCUKLER.WORD_CATS).flatMap(c=>c.w), ...SOZCUKLER.SYNONYMS.flat(), ...SOZCUKLER.ANTONYMS.flat()]")
+
         def bak(yer):
-            kalan = s.evaluate(JS, {'izin': IZIN})
+            kalan = s.evaluate(JS, {'izin': izin})
             if kalan:
                 bulgu.append((yer, kalan[:12]))
 
