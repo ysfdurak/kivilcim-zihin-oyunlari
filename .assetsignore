@@ -1,0 +1,15 @@
+.git
+.github
+.gitignore
+.nojekyll
+.wrangler
+wrangler.jsonc
+.assetsignore
+README.md
+DURUM.md
+SECURITY.md
+docs
+tests
+tools
+i18n.json
+node_modules
