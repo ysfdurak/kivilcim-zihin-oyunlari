@@ -21,7 +21,7 @@ Büyük yazıda günlük seans kartı ve ana düğme kırpılmıyor, tek elle ku
 Hepsi tarayıcıda; hesap yok.
 
 **7. Teknik yapı?**
-Sade JavaScript, GitHub Pages; önbellek adı dosya içeriğinden üretiliyor, CI güncel olmayanı yakalıyor.
+Sade JavaScript, Cloudflare Workers üzerinde statik yayın; önbellek adı dosya içeriğinden üretiliyor, CI güncel olmayanı yakalıyor.
 
 **8. Sesli oyunlar?**
 Sesler tarayıcıda üretiliyor, çevrimdışı çalışıyor.
