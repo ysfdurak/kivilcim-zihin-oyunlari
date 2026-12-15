@@ -1,12 +1,12 @@
 // Anonim kullanım ölçümü ve geri bildirim düğmesi (ortak servis: olcum.ysfdurak.com; kaynak: ysfdurak.com → sunucu/olcum).
-// Yalnız resmî adreste (ysfdurak.github.io/kivilcim-zihin-oyunlari) yüklenir; başka kopyalar dışarıya istek atmaz.
+// Yalnız resmî adreste (kivilcim.ysfdurak.com) yüklenir; başka kopyalar dışarıya istek atmaz.
 // Gönderilenler: ekran adı (Bugün, Oyun kütüphanesi…), aktif süre, cihaz türü, dil. Skor, oyun içeriği, ad, IP yok; çerez yok; DNT/GPC'ye uyar.
 // Resmî adres dışında (kurum kurulumu, yerel kopya) ağ isteği göndermeyen "Geri bildirim ver" düğmesi görünür
 // (geri-bildirim.js, ysfdurak.com/sablonlar/geri-bildirim; ayarı index.html'deki <meta name="geri-bildirim">, kurum
 // data-adres ile kendi adresine yönlendirir, data-kapali ile kapatır). Resmî adreste ortak ölçümün düğmesi olduğu için
 // şablon burada kapatılır. Yükleyici bilerek bu dosyada değil: kurum paketi (statik_paket.py) olcum.js'i boşaltır.
 (function () {
-  if (location.hostname !== 'ysfdurak.github.io' || !/^\/kivilcim-zihin-oyunlari\//.test(location.pathname)) return;
+  if (location.hostname !== 'kivilcim.ysfdurak.com') return;
   var gb = document.querySelector('meta[name="geri-bildirim"]');
   if (gb) gb.setAttribute('data-kapali', '');
   var k = (window.olcumKuyruk = window.olcumKuyruk || []);
