@@ -53,9 +53,11 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Tarayıcıda `http://localhost:8000` adresini aç.
 
-## GitHub Pages
+## Yayın
 
-Depo ayarlarında **Pages → Build and deployment** bölümünde **Deploy from a branch** kaynağını, `main` dalını ve `/ (root)` klasörünü seç. Uygulama dosyaları kök dizindedir. PWA dosya yolları hem alan adı kökünde hem de depo alt yolunda çalışır.
+Site Cloudflare Workers'ta yayınlanır (`wrangler.jsonc`, kivilcim.ysfdurak.com); `main` dalına giren her değişiklik kendiliğinden yayına çıkar. Derleme adımı yoktur, uygulama dosyaları kök dizindedir; `.assetsignore` belgeleri ve testleri dışarıda bırakır.
+
+GitHub Pages de açık kalır (**Settings → Pages**, `main`, `/ (root)`): eski adresi (ysfdurak.github.io/kivilcim-zihin-oyunlari) açanları `tasima.js` yeni adrese götürür ve tarayıcıdaki ilerlemelerini taşır. Pages kapatılırsa eski bağlantılar ve aktarılmamış ilerlemeler kaybolur.
 
 ### Yayından önce: önbellek sürümü
 
@@ -81,7 +83,7 @@ Betik `sw.js` içindeki önbellek adını dosyaların içeriğinden üretilen bi
 - Mevcut yerel kayıtların hesaba aktarılması (Ayarlar → İlerlemeyi yedekle dosyası kullanılabilir)
 - Kod yapısının sadeleştirilmesi: dosyalar şu an birbirini sarmalayan katmanlar hâlindedir
 
-Bu özellikler sürekli çalışan bir sunucu ve veritabanı gerektirir; GitHub Pages yalnız statik dosya sunduğu için bu sürümde yer almaz.
+Bu özellikler sürekli çalışan bir sunucu ve veritabanı gerektirir; mevcut yayın yalnız statik dosya sunduğu için bu sürümde yer almaz.
 
 ## Tarayıcı ve telefon
 
@@ -96,7 +98,7 @@ Kıvılcım aynı adresten hem bilgisayar tarayıcısında hem telefonda çalı�
 
 HTTPS üzerinden ilk açılışta çevrimdışı dosyalar hazırlanır. Destekleyen tarayıcılarda **Telefona yükle** menüsünden Kıvılcım’ı ana ekrana ekleyebilirsin.
 
-İlerleme, tercihler ve favoriler tarayıcıda saklanır. Sites adresinden GitHub Pages adresine geçerken eski adreste **Oyun tercihleri → İlerlemeyi yedekle** ile bir kopya al, yeni adreste **Yedek yükle** ile içe aktar. Oyun sonuçları uygulama içi performansı gösterir.
+İlerleme, tercihler ve favoriler tarayıcıda saklanır. Eski GitHub Pages adresindeki ilerleme, o adres aynı tarayıcıda bir kez açılınca kendiliğinden taşınır. Başka cihaza geçerken **Oyun tercihleri → İlerlemeyi yedekle** ile bir kopya al, orada **Yedek yükle** ile içe aktar. Oyun sonuçları uygulama içi performansı gösterir.
 
 ## Dosyalar
 
