@@ -6,25 +6,8 @@
 /* ---------- Kategoriler ---------- */
 (function(){const keep={...CATS};for(const k of Object.keys(CATS))delete CATS[k];Object.assign(CATS,keep,{verbal:{name:'Sözel',color:'#ba5249'},spatial:{name:'Uzamsal',color:'#4c73ab'}})})();
 
-/* ---------- Sözcük verisi: her kategori tek anlamlı, günlük sözcükler ---------- */
-const WORD_CATS={
-meyve:{label:'Meyve',w:['ELMA','ARMUT','KİRAZ','ÇİLEK','KARPUZ','KAVUN','ÜZÜM','PORTAKAL','MANDALİNA','LİMON','ŞEFTALİ','KAYISI','İNCİR','AYVA','ERİK','MUZ']},
-sebze:{label:'Sebze',w:['HAVUÇ','SOĞAN','PATATES','ISPANAK','LAHANA','PATLICAN','KABAK','PIRASA','BROKOLİ','MARUL','TURP','KEREVİZ','BAMYA','SARIMSAK']},
-hayvan:{label:'Hayvan',w:['KEDİ','KÖPEK','ASLAN','KAPLAN','TAVŞAN','SİNCAP','ZÜRAFA','PENGUEN','YUNUS','TİLKİ','MAYMUN','DEVE','İNEK','KUZU','KAPLUMBAĞA','KANGURU']},
-meslek:{label:'Meslek',w:['DOKTOR','ÖĞRETMEN','HEMŞİRE','MÜHENDİS','BERBER','TERZİ','FIRINCI','PİLOT','AVUKAT','ECZACI','GAZETECİ','MİMAR','ÇİFTÇİ','POSTACI','MARANGOZ']},
-tasit:{label:'Taşıt',w:['OTOBÜS','TREN','UÇAK','GEMİ','BİSİKLET','TRAMVAY','KAMYON','VAPUR','TAKSİ','HELİKOPTER','MOTOSİKLET','METRO','KAYIK','MİNİBÜS']},
-muzik:{label:'Müzik aleti',w:['KEMAN','GİTAR','DAVUL','PİYANO','TROMPET','AKORDEON','BAĞLAMA','FLÜT','ZURNA','KLARNET','SAKSOFON','DARBUKA']},
-mutfak:{label:'Mutfak eşyası',w:['TENCERE','TAVA','KAŞIK','ÇATAL','BIÇAK','TABAK','BARDAK','KEPÇE','RENDE','SÜZGEÇ','DEMLİK','FİNCAN','OKLAVA']},
-giysi:{label:'Giysi',w:['GÖMLEK','PANTOLON','CEKET','ETEK','KAZAK','PALTO','ATKI','ELDİVEN','ÇORAP','ŞAPKA','YELEK','MONT','HIRKA']},
-spor:{label:'Spor dalı',w:['FUTBOL','BASKETBOL','VOLEYBOL','TENİS','YÜZME','GÜREŞ','OKÇULUK','BOKS','HENTBOL','ESKRİM','JUDO','KARATE']},
-okul:{label:'Okul eşyası',w:['KALEM','SİLGİ','DEFTER','CETVEL','KİTAP','TEBEŞİR','PERGEL','ÖNLÜK','KALEMTIRAŞ','GÖNYE']},
-hava:{label:'Hava olayı',w:['YAĞMUR','RÜZGAR','FIRTINA','BULUT','ŞİMŞEK','GÖKKUŞAĞI','KIRAĞI','SİS','KASIRGA','TİPİ','ÇİSELEME']}
-};
-const CLOSE_CATS=[['meyve','sebze'],['muzik','spor'],['mutfak','okul'],['giysi','okul'],['tasit','meslek']];
-// Kelime Avı için kabul edilen diğer geçerli dizilişler.
-const ANAGRAM_ALT={ELMA:['ALEM'],KALEM:['KELAM'],ATKI:['KATI'],ETEK:['TEKE']};
-const SYNONYMS=[['SİYAH','KARA'],['BEYAZ','AK'],['CEVAP','YANIT'],['OKUL','MEKTEP'],['ÖĞRENCİ','TALEBE'],['DOKTOR','HEKİM'],['YAŞLI','İHTİYAR'],['HEDİYE','ARMAĞAN'],['MİSAFİR','KONUK'],['ÖRNEK','MİSAL'],['ZAMAN','VAKİT'],['HAYAL','DÜŞ'],['SÖZCÜK','KELİME'],['YIL','SENE'],['AKIL','US'],['NEDEN','SEBEP'],['ANLAM','MANA'],['ULUS','MİLLET'],['YURT','VATAN'],['ÖZGÜR','HÜR'],['SINAV','İMTİHAN'],['DOĞA','TABİAT'],['ÇABUK','SÜRATLİ'],['İLGİ','ALAKA'],['OLANAK','İMKÂN'],['ÜLKE','MEMLEKET'],['AMAÇ','GAYE'],['GÜÇ','KUVVET'],['İSTEK','ARZU'],['KİRLİ','PİS'],['UZAK','IRAK'],['DUYGU','HİS'],['SONUÇ','NETİCE'],['KANIT','DELİL'],['YOKSUL','FAKİR']];
-const ANTONYMS=[['SICAK','SOĞUK'],['UZUN','KISA'],['BÜYÜK','KÜÇÜK'],['AÇIK','KAPALI'],['GENİŞ','DAR'],['HIZLI','YAVAŞ'],['ZENGİN','YOKSUL'],['AĞIR','HAFİF'],['KOLAY','ZOR'],['ERKEN','GEÇ'],['YUKARI','AŞAĞI'],['GÜNDÜZ','GECE'],['DOĞRU','YANLIŞ'],['TEMİZ','KİRLİ'],['YENİ','ESKİ'],['GENÇ','YAŞLI'],['KALIN','İNCE'],['ACI','TATLI'],['SEVİNÇ','ÜZÜNTÜ'],['CESUR','KORKAK'],['DOLU','BOŞ'],['YAKIN','UZAK'],['ISLAK','KURU'],['GİRİŞ','ÇIKIŞ'],['BARIŞ','SAVAŞ'],['DOST','DÜŞMAN'],['AYDINLIK','KARANLIK'],['ÖN','ARKA'],['YÜKSEK','ALÇAK'],['ÇALIŞKAN','TEMBEL']];
+/* ---------- Sözcük verisi: sozcukler.js (dile göre Türkçe ya da İngilizce takım) ---------- */
+const {WORD_CATS,CLOSE_CATS,ANAGRAM_ALT,SYNONYMS,ANTONYMS}=SOZCUKLER;
 function relSets(list){const m={};for(const [a,b] of list){(m[a]??=new Set).add(b);(m[b]??=new Set).add(a)}return m}
 const SYN=relSets(SYNONYMS),ANT=relSets(ANTONYMS);
 const ALL_WORDS=Object.values(WORD_CATS).flatMap(c=>c.w);
@@ -84,7 +67,7 @@ function anagramSkip(){const a=active;if(!a?.awaiting)return;finishRound(false,`
 function redrawAnagram(){const a=active,used=new Set(a.slots.filter(v=>v!=null));document.querySelectorAll('.kvSlot').forEach((b,i)=>{const t=a.slots[i];b.textContent=t!=null?a.tiles[t]:'';b.classList.toggle('filled',t!=null)});document.querySelectorAll('.kvTile').forEach((b,i)=>b.disabled=used.has(i))}
 
 /* ---------- Hangisi Farklı? ---------- */
-function oddRound(){const a=active,n=a.level,total=n<=3?4:n<=6?5:6,keys=Object.keys(WORD_CATS);let main,other;const useClose=n>=7||(n>=4&&Math.random()<.5);if(useClose){const pair=shuffle(pick(CLOSE_CATS).slice());[main,other]=pair}else{main=pick(keys);const far=keys.filter(k=>k!==main&&!CLOSE_CATS.some(p=>p.includes(main)&&p.includes(k)));other=pick(far)}const words=shuffle(WORD_CATS[main].w.slice()).slice(0,total-1),odd=pick(WORD_CATS[other].w);const all=shuffle([...words,odd]);a.expected=all.indexOf(odd);a.explain=`${odd} bir ${WORD_CATS[other].label.toLocaleLowerCase('tr')}; diğerleri ${WORD_CATS[main].label.toLocaleLowerCase('tr')}.`;ui('Hangisi gruba ait değil?','Çoğunluğun ortak grubunu bul, dışarıda kalanı seç.','<div class="kvHint">Sözcüklerden biri farklı bir gruptan.</div>',all.map((w,i)=>answerButton(w,i,'kvWord')).join(''));a.awaiting=true;newDeadline(Math.max(4500,12000-n*700))}
+function oddRound(){const a=active,n=a.level,total=n<=3?4:n<=6?5:6,keys=Object.keys(WORD_CATS);let main,other;const useClose=n>=7||(n>=4&&Math.random()<.5);if(useClose){const pair=shuffle(pick(CLOSE_CATS).slice());[main,other]=pair}else{main=pick(keys);const far=keys.filter(k=>k!==main&&!CLOSE_CATS.some(p=>p.includes(main)&&p.includes(k)));other=pick(far)}const words=shuffle(WORD_CATS[main].w.slice()).slice(0,total-1),odd=pick(WORD_CATS[other].w);const all=shuffle([...words,odd]);a.expected=all.indexOf(odd);a.explain=`${odd} bir ${WORD_CATS[other].label.toLocaleLowerCase(YEREL)}; diğerleri ${WORD_CATS[main].label.toLocaleLowerCase(YEREL)}.`;ui('Hangisi gruba ait değil?','Çoğunluğun ortak grubunu bul, dışarıda kalanı seç.','<div class="kvHint">Sözcüklerden biri farklı bir gruptan.</div>',all.map((w,i)=>answerButton(w,i,'kvWord')).join(''));a.awaiting=true;newDeadline(Math.max(4500,12000-n*700))}
 
 /* ---------- Anlam Eşi ---------- */
 function meaningRound(){const a=active,n=a.level;const task=n<=2?'ant':n<=4?'syn':(Math.random()<.5?'syn':'ant');const list=task==='syn'?SYNONYMS:ANTONYMS,map=task==='syn'?SYN:ANT,other=task==='syn'?ANT:SYN;const pair=pick(list),flip=Math.random()<.5,word=flip?pair[1]:pair[0],answer=flip?pair[0]:pair[1];const banned=new Set([word,...(map[word]||[])]);const count=n<=4?3:4;const opts=[answer];if(n>=7&&other[word]){const lure=[...other[word]].find(w=>!banned.has(w));if(lure)opts.push(lure)}const pool=shuffle([...new Set([...SYNONYMS,...ANTONYMS].flat())]).filter(w=>!banned.has(w)&&!opts.includes(w));while(opts.length<count&&pool.length)opts.push(pool.pop());const shown=shuffle(opts.slice());a.expected=shown.indexOf(answer);a.explain=`${word} → ${answer} (${task==='syn'?'eş anlamlı':'zıt anlamlı'}).`;ui(task==='syn'?'EŞ ANLAMLISI hangisi?':'ZIT ANLAMLISI hangisi?',task==='syn'?'Aynı anlama gelen sözcüğü seç.':'Karşıt anlamdaki sözcüğü seç.',`<span class="kvTask ${task}">${task==='syn'?'EŞ ANLAM':'ZIT ANLAM'}</span><span class="stimulus kvBig">${word}</span>`,shown.map((w,i)=>answerButton(w,i,'kvWord')).join(''));a.awaiting=true;newDeadline(Math.max(4500,11000-n*600))}

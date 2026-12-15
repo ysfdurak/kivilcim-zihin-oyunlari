@@ -1,0 +1,39 @@
+{
+ "kaynaklar": [
+  "action.js",
+  "app.js",
+  "arcade-plus.js",
+  "balance.js",
+  "catalog.js",
+  "content.js",
+  "deep.js",
+  "difficulty.js",
+  "expansion.js",
+  "games.js",
+  "listen-games.js",
+  "memory-plus.js",
+  "mobile.js",
+  "more-games.js",
+  "new-games.js",
+  "parking-data.js",
+  "platform.js",
+  "pwa.js",
+  "revamp.js",
+  "routes.js",
+  "sade-baslangic.js",
+  "visuals.js",
+  "workshop.js"
+ ],
+ "html": [
+  "index.html"
+ ],
+ "css": [
+  "style.css"
+ ],
+ "katalog": "i18n-en.js",
+ "dokunma": [],
+ "dokunma_desen": [],
+ "turkce_izin": [
+  "Kıvılcım"
+ ]
+}
