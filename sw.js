@@ -1,12 +1,12 @@
 // Resolve assets against the installation scope, including GitHub Pages project paths.
 const scope = new URL(self.registration.scope);
 const cachePrefix = `kivilcim:${scope.pathname}:`;
-const cacheName = `${cachePrefix}4aab03c4034b`;
+const cacheName = `${cachePrefix}bc07423c4485`;
 const shell = scope.href;
-const index = new URL('index.html', scope).href;
+const index = new URL('index.html', scope).href; // Cloudflare './' adresine yönlendirir; önbellekte yalnız './' durur
 const shellUrls = new Set([shell, index]);
 const core = [
-  './', 'index.html', 'style.css', 'i18n-en.js', 'i18n.js', 'sozcukler.js', 'catalog.js', 'app.js', 'games.js',
+  './', 'tasima.js', 'style.css', 'i18n-en.js', 'i18n.js', 'sozcukler.js', 'catalog.js', 'app.js', 'games.js',
   'workshop.js', 'deep.js', 'expansion.js', 'action.js', 'balance.js',
   'visuals.js', 'routes.js', 'arcade-plus.js', 'mobile.js', 'parking-data.js',
   'revamp.js', 'memory-plus.js', 'content.js', 'new-games.js', 'more-games.js', 'difficulty.js', 'listen-games.js', 'sade-baslangic.js', 'platform.js', 'ceviri-son.js', 'pwa.js', 'olcum.js', 'geri-bildirim.js', 'manifest.webmanifest',

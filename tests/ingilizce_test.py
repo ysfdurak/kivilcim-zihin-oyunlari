@@ -10,7 +10,7 @@ import json, mimetypes, pathlib, sys
 from playwright.sync_api import sync_playwright
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
-BASE = 'https://ysfdurak.github.io/kivilcim-zihin-oyunlari/'
+BASE = 'https://kivilcim.ysfdurak.com/'
 JS = (KOK / 'tools/i18n/gorunen_turkce.js').read_text(encoding='utf-8')
 # Özel adlar. Kısa kişi adları (Can, Ada…) buraya yazılmaz: izin metinden çıkarılarak uygulanır, "Canal" içindeki
 # "Can" silinince geriye Türkçe "al" kalıp yanlış alarm veriyordu. Türkçe harfsiz adlar zaten Türkçe sayılmaz.

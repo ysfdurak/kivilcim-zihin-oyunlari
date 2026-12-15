@@ -11,7 +11,7 @@ import mimetypes, pathlib, sys
 from playwright.sync_api import sync_playwright
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
-BASE = 'https://ysfdurak.github.io/kivilcim-zihin-oyunlari/'
+BASE = 'https://kivilcim.ysfdurak.com/'
 TUR = 4
 
 

@@ -21,7 +21,7 @@ const check = process.argv.includes('--check');
 const sw = readFileSync(SW, 'utf8');
 const block = sw.match(/const core = \[([\s\S]*?)\]\.map/);
 if (!block) throw new Error('sw.js içinde `const core = [...]` listesi bulunamadı');
-const files = [...block[1].matchAll(/'([^']+)'/g)].map((m) => m[1]).filter((p) => p !== './');
+const files = [...block[1].matchAll(/'([^']+)'/g)].map((m) => (m[1] === './' ? 'index.html' : m[1])); // './' sunulan index.html'dir
 
 // Kökteki her .js/.css dosyası önbellek listesinde olmalı; yoksa çevrimdışıda eksik kalır.
 const skip = new Set(['sw.js']);
