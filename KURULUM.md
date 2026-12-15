@@ -26,6 +26,8 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 | **Apache** | Klasörü `DocumentRoot` altına kopyalayın; güvenlik başlıklarını `nginx-ornek.conf`'taki `add_header` satırlarından `Header always set` biçimine çevirin. |
 | **Yalnız deneme** | Klasörde `python -m http.server 8000` → `http://localhost:8000` (kalıcı kullanım için değil). |
 
+**Dil:** Uygulama Türkçe açılır. İngilizce için adresin sonuna `?lang=en` ekleyin (ör. `https://oyun.kurum.local/?lang=en`); kullanıcı dili **Oyun tercihleri → Dil** satırından da değiştirebilir, tarayıcı seçimi hatırlar.
+
 **HTTPS gerekir:** uygulama telefona kurulabilir (PWA) ve çevrimdışı çalışır; tarayıcılar bunu yalnız HTTPS'te
 (ya da `localhost`'ta) açar. Kurumun iç sertifikası yeterlidir.
 
