@@ -6,3 +6,5 @@ node_modules/
 *.log
 __pycache__/
 .i18n-eksik.json
+dist/
+.wrangler/
