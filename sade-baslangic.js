@@ -15,11 +15,11 @@ openGame = function (id, fromSession = false) {
     const mod = box.querySelector('.modePicker .active, .modePicker [aria-pressed="true"]');
     const modAd = mod ? (mod.querySelector('b,strong')?.textContent || mod.firstChild?.textContent || '').trim() : '';
     const not = box.querySelector('#difficultyNote')?.textContent.trim();
-    return [`Düzey ${typeof setupLevel !== 'undefined' ? setupLevel : 1}`, modAd, not].filter(Boolean).join(' · ');
+    return [__('Düzey {0}', [typeof setupLevel !== 'undefined' ? setupLevel : 1]), modAd, not].filter(Boolean).join(' · ');
   };
   const d = document.createElement('details');
   d.className = 'customize';
-  d.innerHTML = '<summary>Oyunu özelleştir <span></span></summary>';
+  d.innerHTML = ('<summary>' + __('Oyunu özelleştir') + ' <span></span></summary>');
   const yaz = () => { d.querySelector('summary span').textContent = ozet(); };
   d.addEventListener('click', (e) => { if (e.target.closest('summary')) return; setTimeout(yaz, 30); });
   parcalar.forEach((p) => d.appendChild(p));

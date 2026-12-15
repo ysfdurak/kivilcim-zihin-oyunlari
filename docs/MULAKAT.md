@@ -35,6 +35,8 @@ Oyun sayısını artırmak yerine daha az oyunu daha iyi dengelemeye odaklanırd
 
 ## Bu projede verdiğim kararlar (sorun → karar → bedel)
 
+- **İngilizce sürüm, sözcükler çevrilmeden:** Sözel oyunlarda Türkçe sözcüğü çevirmek oyunu bozar (KİRAZ'ın harfleriyle İngilizce sözcük kurulmaz) → her dilin kendi sözcük takımı (`sozcukler.js`), arayüz metni anahtar tabanlı katalogda → İngilizce takımın tek anlamlı sözcüklerle elle bakımı gerekiyor.
+- **Kimlik gibi taşınan adlar en sonda çevrilir:** Oyun ve renk adları kodda karşılaştırılıyor → tanımda Türkçe, bütün dosyalar yüklendikten sonra tek geçişte çevriliyor (`ceviri-son.js`) → yeni bir ad eklenince `i18n.json` → `harici_metin`'e de yazılmalı; unutulursa İngilizce taraması yakalar.
 - **Sıralama yok:** Rekabet herkese uymaz → yalnız kişisel düzey ve yıldız → sosyal motivasyon yok.
 
 ---

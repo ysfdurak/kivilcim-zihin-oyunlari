@@ -1,8 +1,10 @@
 # Kıvılcım · Zihin Oyunları
 
-Kıvılcım, yetişkinler için hafıza, dikkat, işlem yeteneği, strateji, sözel, uzamsal ve dinleme alanlarında 50 kısa oyun içeren Türkçe bir web uygulamasıdır.
+Kıvılcım, yetişkinler için hafıza, dikkat, işlem yeteneği, strateji, sözel, uzamsal ve dinleme alanlarında 50 kısa oyun içeren bir web uygulamasıdır. Türkçe ve İngilizce oynanır.
 
-**Oyna:** https://ysfdurak.github.io/kivilcim-zihin-oyunlari/
+**Oyna:** https://ysfdurak.github.io/kivilcim-zihin-oyunlari/ · **English:** https://ysfdurak.github.io/kivilcim-zihin-oyunlari/?lang=en
+
+> **In English:** Kıvılcım is a set of 50 short brain games in seven areas (memory, attention, arithmetic, strategy, verbal, spatial, listening) that runs on phones and in the browser, with no account and no ads. Open it with `?lang=en` or switch the language in Game preferences; the word games use their own English word lists.
 
 Telefon ve bilgisayar için **ayrı bir bağlantı gerekmez**: aynı adres iki cihazda da açılır, ekran boyutuna ve dokunmatik/klavye kullanımına göre kendini ayarlar. Telefonda ana ekrana, bilgisayarda uygulama olarak kurulabilir; yeni sürümler aynı adresten otomatik gelir.
 
@@ -20,6 +22,16 @@ Tek bir oyun seçebilir, üç oyunluk günlük seansı oynayabilir veya favorile
 
 
 **Projeyi anlatırken:** Mülakatta sorulabilecek 10 soru, kısa cevaplar ve verilen kararlar (sorun → karar → bedel): [docs/MULAKAT.md](docs/MULAKAT.md).
+
+## İngilizce sürüm (Aralık 2026)
+
+Dil `?lang=en` / `?lang=tr` ile ya da **Oyun tercihleri → Dil** satırından seçilir; tarayıcı seçimi hatırlar, ilerleme dil değişince korunur. Alt bilgide öbür dile geçiş bağlantısı vardır.
+
+- **Anahtar tabanlı çeviri:** arayüz metni kodda `__('Türkçe metin')`; İngilizce karşılıklar `i18n-en.js` kataloğunda. Çalışma zamanı `i18n.js` ve denetleyici `tools/i18n/` ortak kaynaktan kopyalanır (ysfdurak.com/araclar/i18n, `esitle.sh`), elle değiştirilmez.
+- **Sözel oyunlar:** sözcükler çevrilmez, her dilin kendi takımı vardır (`sozcukler.js`: kategoriler, eş ve zıt anlamlılar, Kelime Avı için geçerli başka dizilişler). Büyük/küçük harf dönüşümü dilin kuralıyla yapılır (`YEREL`): İngilizcede i → I.
+- **Son geçiş (`ceviri-son.js`):** oyun, kategori ve renk adları kodda kimlik gibi taşındığı için en sonda bir kez çevrilir; Türkçe metinlere uygulanan düzeltmelerin İngilizce karşılığı da burada yapılır. Dil seçimi de bu dosyada.
+- **Denetim:** `python3 tools/i18n/i18n_kontrol.py` (eksik ileti, yer tutucu, `__()` dışında metin), `tests/ingilizce_test.py` (bütün ekranlar ve 54 oyun İngilizce açılır, görünen Türkçe yok) ve `tests/dogru_yanit_test.py` (doğru yanıt iki dilde de doğru sayılır). Üçü de CI'da.
+- Kod içinde adıyla çağrılan (oyun adı gibi) ve bu yüzden denetleyicinin göremediği iletiler `i18n.json` → `harici_metin`'de; `i18n_kontrol.py --temizle` onları silmez.
 
 ## Düzeyler ve yıldızlar
 
@@ -90,6 +102,7 @@ HTTPS üzerinden ilk açılışta çevrimdışı dosyalar hazırlanır. Destekle
 
 - `index.html`, `style.css` ve `app.js` uygulamanın arayüzünü ve oturum akışını oluşturur.
 - `catalog.js` ile oyun modülleri oyun kataloğunu ve kurallarını içerir. Sonraki dosyalar önceki fonksiyonları sarmalayarak genişletir; yükleme sırası `index.html` içindeki sıradır.
+- `i18n.js`, `i18n-en.js`, `sozcukler.js` ve `ceviri-son.js` İngilizce sürümü yönetir (yukarıdaki “İngilizce sürüm” bölümü).
 - `content.js` oyuncuya görünen metinlerin tek kaynağıdır: oyun açıklamaları, “nasıl oynanır” adımları, düzey özetleri, yıldızlar, deneme turu ve ana sayfa. Bir oyunun metnini değiştirmek için önce buraya bak.
 - `new-games.js` Sözel, Uzamsal ve yeni İşlem oyunlarını içerir.
 - `more-games.js` Sıra Avı, Şifre Kırıcı, Işıkları Söndür ve Sayı Yerleştir oyunlarını içerir.
