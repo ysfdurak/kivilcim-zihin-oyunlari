@@ -1,7 +1,7 @@
 // Resolve assets against the installation scope, including GitHub Pages project paths.
 const scope = new URL(self.registration.scope);
 const cachePrefix = `kivilcim:${scope.pathname}:`;
-const cacheName = `${cachePrefix}f69698c633bf`;
+const cacheName = `${cachePrefix}9df59b815d8f`;
 const shell = scope.href;
 const index = new URL('index.html', scope).href; // Cloudflare './' adresine yönlendirir; önbellekte yalnız './' durur
 const shellUrls = new Set([shell, index]);
