@@ -42,3 +42,12 @@ jobs:
         run: python3 tests/ingilizce_test.py "$(which google-chrome)"
       - name: Doğru yanıt iki dilde de doğru sayılır
         run: python3 tests/dogru_yanit_test.py "$(which google-chrome)"
+      - name: Anlam Eşi tek doğru cevap
+        # Ön test 18 Aralık 2026: zıt anlam turunda cevabın eş anlamlısı çeldirici çıkıp yanlış sayılıyordu
+        run: node tests/anlam_test.cjs
+      - name: Ekran testleri (ortak araç; sayılar, düzen, iki dil, yedek dosyası, rastgele kullanım)
+        run: |
+          python -m playwright install --with-deps chromium
+          python3 -m http.server 8090 --bind 127.0.0.1 > ekran.log 2>&1 &
+          for i in $(seq 1 30); do curl -fs -o /dev/null http://127.0.0.1:8090/ && break; sleep 1; done
+          python3 tests/ekran/ekran_testleri.py --adres http://127.0.0.1:8090/ --ayar tests/ekran/ekran.json --tohum $(date +%Y%m%d)

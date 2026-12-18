@@ -30,7 +30,7 @@ Dil `?lang=en` / `?lang=tr` ile ya da **Oyun tercihleri → Dil** satırından s
 - **Anahtar tabanlı çeviri:** arayüz metni kodda `__('Türkçe metin')`; İngilizce karşılıklar `i18n-en.js` kataloğunda. Çalışma zamanı `i18n.js` ve denetleyici `tools/i18n/` ortak kaynaktan kopyalanır (ysfdurak.com/araclar/i18n, `esitle.sh`), elle değiştirilmez.
 - **Sözel oyunlar:** sözcükler çevrilmez, her dilin kendi takımı vardır (`sozcukler.js`: kategoriler, eş ve zıt anlamlılar, Kelime Avı için geçerli başka dizilişler). Büyük/küçük harf dönüşümü dilin kuralıyla yapılır (`YEREL`): İngilizcede i → I.
 - **Son geçiş (`ceviri-son.js`):** oyun, kategori ve renk adları kodda kimlik gibi taşındığı için en sonda bir kez çevrilir; Türkçe metinlere uygulanan düzeltmelerin İngilizce karşılığı da burada yapılır. Dil seçimi de bu dosyada.
-- **Denetim:** `python3 tools/i18n/i18n_kontrol.py` (eksik ileti, yer tutucu, `__()` dışında metin), `tests/ingilizce_test.py` (bütün ekranlar ve 54 oyun İngilizce açılır, görünen Türkçe yok) ve `tests/dogru_yanit_test.py` (doğru yanıt iki dilde de doğru sayılır). Üçü de CI'da.
+- **Denetim:** `python3 tools/i18n/i18n_kontrol.py` (eksik ileti, yer tutucu, `__()` dışında metin), `tests/ingilizce_test.py` (bütün ekranlar ve arşivdeki 4 oyun dahil 54 oyun İngilizce açılır, görünen Türkçe yok) ve `tests/dogru_yanit_test.py` (doğru yanıt iki dilde de doğru sayılır). Üçü de CI'da.
 - Kod içinde adıyla çağrılan (oyun adı gibi) ve bu yüzden denetleyicinin göremediği iletiler `i18n.json` → `harici_metin`'de; `i18n_kontrol.py --temizle` onları silmez.
 
 ## Düzeyler ve yıldızlar

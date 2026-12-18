@@ -1,0 +1,178 @@
+{
+ "diller": {
+  "tr": "?lang=tr",
+  "en": "?lang=en"
+ },
+ "dil_dugmesi": "footer a[href*='lang=']",
+ "gorunum": [
+  390,
+  844
+ ],
+ "bekle_ms": 900,
+ "yok": {
+  "gecersiz": "Sayı ya da tarih yazılan alan yok: oyunlarda cevap düğmeyle verilir, ayarlar onay kutusudur.",
+  "taslak": "Kaydedilen yazı alanı yok; tek yazı alanı oyun arama kutusudur, arama sözcüğü bilerek saklanmaz.",
+  "bos": "Gönderilen form yok; yedek yükleme boş dosyayı hoyrat dosya bölümünde dener."
+ },
+ "esit": [
+  {
+   "ad": "Oyun sayısı: yan menüdeki sayı, kütüphanedeki kart sayısı ve katalog aynı",
+   "kaynaklar": [
+    {
+     "ad": "yan menü",
+     "js": "() => Number(document.querySelector('#navgames small').textContent)"
+    },
+    {
+     "ad": "kütüphane",
+     "adimlar": [
+      {
+       "js": "() => navigate('games')"
+      },
+      {
+       "bekle": 500
+      }
+     ],
+     "js": "() => document.querySelectorAll('#main [data-game], #main .gameCard').length || document.querySelectorAll('#main article').length"
+    },
+    {
+     "ad": "katalog",
+     "js": "() => GAMES.length"
+    }
+   ]
+  },
+  {
+   "ad": "Anlam Eşi: çeldirici havuzunda ikinci doğru cevap yok (iki dil, tüm turlar)",
+   "kaynaklar": [
+    {
+     "ad": "ekran",
+     "js": "() => { const r = l => { const m = {}; for (const [a, b] of l) { (m[a] ??= new Set()).add(b); (m[b] ??= new Set()).add(a); } return m }; const S = r(SOZCUKLER.SYNONYMS), A = r(SOZCUKLER.ANTONYMS); const havuz = [...new Set([...SOZCUKLER.SYNONYMS, ...SOZCUKLER.ANTONYMS].flat())]; let kotu = 0; for (const [a, b] of SOZCUKLER.ANTONYMS) for (const [w, c] of [[a, b], [b, a]]) { const y = anlamYasakli('ant', w); for (const s of S[c] || []) if (havuz.includes(s) && !y.has(s)) kotu++ } return kotu }"
+    },
+    {
+     "ad": "beklenen",
+     "js": "() => 0"
+    }
+   ]
+  }
+ ],
+ "dil": [
+  {
+   "ad": "Oyun kütüphanesi",
+   "adimlar": [
+    {
+     "js": "() => navigate('games')"
+    },
+    {
+     "bekle": 500
+    }
+   ]
+  }
+ ],
+ "duzen": [
+  {
+   "ad": "Bugün"
+  },
+  {
+   "ad": "Oyun kütüphanesi",
+   "adimlar": [
+    {
+     "js": "() => navigate('games')"
+    },
+    {
+     "bekle": 500
+    }
+   ]
+  },
+  {
+   "ad": "Yolculuğum",
+   "adimlar": [
+    {
+     "js": "() => navigate('progress')"
+    },
+    {
+     "bekle": 500
+    }
+   ]
+  },
+  {
+   "ad": "Favorilerim",
+   "adimlar": [
+    {
+     "js": "() => navigate('favorites')"
+    },
+    {
+     "bekle": 500
+    }
+   ]
+  },
+  {
+   "ad": "Oyun tercihleri",
+   "adimlar": [
+    {
+     "js": "() => showSettings()"
+    },
+    {
+     "bekle": 400
+    }
+   ]
+  },
+  {
+   "ad": "Oyun sonuçları hakkında",
+   "adimlar": [
+    {
+     "js": "() => about()"
+    },
+    {
+     "bekle": 400
+    }
+   ]
+  }
+ ],
+ "dosya": [
+  {
+   "ad": "İlerleme yedeği",
+   "adimlar": [
+    {
+     "js": "() => showSettings()"
+    },
+    {
+     "bekle": 400
+    }
+   ],
+   "indir": "[data-onclick='exportProgress()']"
+  }
+ ],
+ "rastgele": [
+  {
+   "ad": "Sayfalar arasında dolaşma ve oyun açıp kapama",
+   "adet": 25,
+   "eylemler": [
+    {
+     "ad": "sayfa değiştir",
+     "agirlik": 3,
+     "js": "() => { const p = ['home', 'games', 'progress', 'favorites'][window.__r(4)]; navigate(p); return p }"
+    },
+    {
+     "ad": "oyun aç",
+     "agirlik": 2,
+     "js": "() => { const g = GAMES[window.__r(GAMES.length)]; openGame(g.id); return g.id }"
+    },
+    {
+     "ad": "favori değiştir",
+     "agirlik": 1,
+     "js": "() => { const b = document.querySelector('#main [data-onclick^=\"favorite(\"]'); if (!b) throw new Error('yok'); b.click(); return 'favori' }"
+    }
+   ],
+   "kurallar": [
+    {
+     "ad": "kayıt okunabilir ve geçmiş sınırlı",
+     "js": "() => { const u = JSON.parse(localStorage.getItem(STORE) || '{\"history\":[],\"favorites\":[]}'); return Array.isArray(u.history) && Array.isArray(u.favorites) && u.history.length <= 500 || 'kayıt bozuk' }"
+    },
+    {
+     "ad": "favoriler katalogdaki oyunlar ve tekrarsız",
+     "js": "() => { const f = user.favorites; return f.every(id => GAMES.some(g => g.id === id)) && new Set(f).size === f.length || JSON.stringify(f) }"
+    }
+   ]
+  }
+ ],
+ "duzen_haric": ".dailyCard"
+}
