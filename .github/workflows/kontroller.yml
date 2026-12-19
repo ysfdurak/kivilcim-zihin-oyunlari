@@ -42,6 +42,9 @@ jobs:
         run: python3 tests/ingilizce_test.py "$(which google-chrome)"
       - name: Doğru yanıt iki dilde de doğru sayılır
         run: python3 tests/dogru_yanit_test.py "$(which google-chrome)"
+      - name: İki sekmede ilerleme korunur
+        # Tur 2 (19 Aralık 2026): son kaydeden sekme öbüründe oynanan oyunları siliyordu
+        run: python3 tests/iki_sekme_test.py "$(which google-chrome)"
       - name: Anlam Eşi tek doğru cevap
         # Ön test 18 Aralık 2026: zıt anlam turunda cevabın eş anlamlısı çeldirici çıkıp yanlış sayılıyordu
         run: node tests/anlam_test.cjs
