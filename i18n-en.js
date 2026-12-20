@@ -1128,6 +1128,8 @@ window.I18N_EN = {
 "Yeni bilgiyi aklındaki listeye uygula.": "Apply the new information to the list in your head.",
 "Yeni bir başarılı kararda düzey açılır": "One more good decision opens the level",
 "Yeni bir {0}kıvılcım.{1}": "A new {0}kıvılcım.{1}",
+"Yeni bir": "A new",
+"kıvılcım.": "kıvılcım.",
 "Yeni düzey açıldı.": "New level unlocked.",
 "Yeni görev ve kurallarla oyun devam ediyor.": "The game goes on with a new task and rules.",
 "Yeni hafıza görevleri ve Foto Safari. Çıkış Planı doğrulanmış hamlelerle, yarış ve trafik yeni kurallarla zorlaşıyor.": "New memory tasks and Photo Safari. Exit Plan uses verified moves; the race and the traffic get harder with new rules.",

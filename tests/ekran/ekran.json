@@ -174,5 +174,21 @@
    ]
   }
  ],
- "duzen_haric": ".dailyCard"
+ "duzen_haric": ".dailyCard",
+ "iki_sekme": [
+  {
+   "ad": "İlerleme: A sekmesinde oynanan oyun ve düzey, B sekmesinin favori kaydından sonra duruyor",
+   "a": [
+    {
+     "js": "() => { user.history.push({id: 'iki-sekme-a', date: today(), score: 90}); user.levels['iki-sekme-a'] = 4; save(); }"
+    }
+   ],
+   "b": [
+    {
+     "js": "() => favorite('iki-sekme-fav')"
+    }
+   ],
+   "kontrol": "() => { const s = JSON.parse(localStorage.getItem('kivilcim-v1') || '{}'); const h = (s.history || []).some(x => x.id === 'iki-sekme-a'), d = (s.levels || {})['iki-sekme-a'] === 4, f = (s.favorites || []).includes('iki-sekme-fav'); return h && d && f || ('oyun ' + h + ', düzey ' + d + ', favori ' + f) }"
+  }
+ ]
 }
