@@ -18,3 +18,8 @@ Tarih sırasıyla. Her kayıtta karar, gerekçe, alternatifler ve sonuç.
 - **Karar:** Kurum kurulum kiti kaldırıldı.
 - **Gerekçe:** Oyun zaten herkese açık adreste ve telefonda oynanıyor; kurumda ayrıca kurmanın kazancı yok.
 - **Sonuç:** Kıvılcım #22 (iş akışı ve KURULUM.md silindi), site #340 (sayfadan "Kurumunuzda kurun" kalktı), envanterde `kurum: gerekmez`. Daha önce yayımlanmış GitHub Release paketleri şimdilik duruyor.
+
+## 21 Aralık 2026: Ölçüme oyun işlemleri
+- **Karar:** Ölçüm yalnız ekran ve süreyi değil, işlemleri de sayar: `islem:oyun_basladi`, `islem:oyun_bitirdi`, `islem:seans_tamamladi`, `islem:favori`, `islem:karisim` ve açılan oyunun kimliği (`oyun:<kimlik>`). Her biri oturumda bir kez; skor ve cevap gitmez. Yalnız resmî adreste (`olcum.js`).
+- **Gerekçe:** Panelde ekran süresi vardı ama kişinin bir oyunu bitirip bitirmediği ve hangi oyunların açıldığı görünmüyordu. Oyun çeşitliliği kararları (hangi oyun hiç açılmıyor) bu veriye dayanacak.
+- **Nasıl:** Ekranlarda olduğu gibi global işlevler sarmalanır (`beginGame`, `endGame`, `completeSession`, `favorite`, `showMix`); oyun koduna dokunulmadı. `endGame` iki kez çağrılsa da `active.recorded` olduğunda bir kez sayılır. Panel tarafı: ysfdurak.com → `sunucu/olcum/projeler.json` (huni: açtı → oyun başlattı → bitirdi → seans → geri bildirim).
