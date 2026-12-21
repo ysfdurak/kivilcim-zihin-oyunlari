@@ -159,7 +159,7 @@
     {
      "ad": "favori değiştir",
      "agirlik": 1,
-     "js": "() => { const b = document.querySelector('#main [data-onclick^=\"favorite(\"]'); if (!b) throw new Error('yok'); b.click(); return 'favori' }"
+     "js": "() => { const q = () => document.querySelector('#main [data-onclick^=\"favorite(\"]'); if (!q()) navigate('games'); const b = q(); if (!b) throw new Error('yok'); b.click(); return 'favori' }"
     }
    ],
    "kurallar": [
