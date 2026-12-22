@@ -47,7 +47,7 @@ jobs:
         run: python3 tests/iki_sekme_test.py "$(which google-chrome)"
       - name: Anlam Eşi tek doğru cevap
         # Ön test 18 Aralık 2026: zıt anlam turunda cevabın eş anlamlısı çeldirici çıkıp yanlış sayılıyordu
-        run: node tests/anlam_test.cjs
+        run: node tests/anlam_test.cjs && node tests/anagram_test.cjs
       - name: Ekran testleri (ortak araç; sayılar, düzen, iki dil, yedek dosyası, rastgele kullanım)
         run: |
           python -m playwright install --with-deps chromium
