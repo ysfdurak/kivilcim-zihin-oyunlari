@@ -56,6 +56,14 @@ jobs:
       - name: Anlam Eşi tek doğru cevap
         # Ön test 18 Aralık 2026: zıt anlam turunda cevabın eş anlamlısı çeldirici çıkıp yanlış sayılıyordu
         run: node tests/anlam_test.cjs && node tests/anagram_test.cjs
+      - name: Sözcük havuzu her düzeyde yeterli ve zorlaşıyor
+        # KIV-02 (Aralık 2026): Kelime Avı 9-10. düzeyde 20 sözcükle 4 oturumda bitiyordu
+        run: node tests/sozcuk_havuzu_test.cjs
+      - name: Yük sırası ve son tanımlar sabit
+        # KIV-03 (Aralık 2026): 70 işlev birden çok dosyada yeniden tanımlı; sıra değişirse oyun sessizce eski hâline döner
+        run: node tests/yuk_sirasi_test.cjs
+      - name: Ana ekranda "yeni" etiketi ve karışım gerekçesi
+        run: python3 tests/ana_ekran_test.py "$(which google-chrome)"
       - name: Ekran testleri (ortak araç; sayılar, düzen, iki dil, yedek dosyası, rastgele kullanım)
         run: |
           python -m playwright install --with-deps chromium

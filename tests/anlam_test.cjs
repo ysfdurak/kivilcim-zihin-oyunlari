@@ -4,7 +4,7 @@
 // Çalıştırma: node tests/anlam_test.cjs
 const fs = require('fs'), vm = require('vm'), assert = require('assert/strict');
 const kok = __dirname + '/../';
-const oyun = fs.readFileSync(kok + 'new-games.js', 'utf8');
+const oyun = fs.readFileSync(kok + 'sozel-oyunlar.js', 'utf8');
 assert.match(oyun, /const banned=anlamYasakli\(task,word\);/, 'Anlam Eşi çeldiricileri anlamYasakli() ile süzmeli');
 let tur = 0;
 for (const DIL of ['tr', 'en']) {

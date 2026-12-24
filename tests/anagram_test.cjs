@@ -4,7 +4,7 @@
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const src = fs.readFileSync(path.join(__dirname, '..', 'sozcukler.js'), 'utf8');
 const sirala = (w) => [...w].sort().join('');
-for (const [dil, ornek] of [['tr', { TİLKİ: 'KİLİT', KİTAP: 'TAKİP', ÇİLEK: 'ÇELİK', PALTO: 'PLATO' }], ['en', { DOG: 'GOD', CLOUD: 'COULD', CANOE: 'OCEAN' }]]) {
+for (const [dil, ornek] of [['tr', { TİLKİ: 'KİLİT', KİTAP: 'TAKİP', ÇİLEK: 'ÇELİK', PALTO: 'TOPAL' }], ['en', { CLOUD: 'COULD', TEACHER: 'CHEATER' }]]) {
   globalThis.DIL = dil;
   const S = new Function(src + '\nreturn SOZCUKLER;')();
   const hepsi = new Set(Object.values(S.WORD_CATS).flatMap((c) => c.w));
