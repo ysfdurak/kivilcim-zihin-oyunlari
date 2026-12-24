@@ -111,7 +111,9 @@ Tek kayıt, tek anahtar. `localStorage['kivilcim-v1']` içindeki nesne:
 | `catalog.js` | Oyun ve alan listesi, arşiv |
 | `app.js` | Sayfalar, kayıt, yedek alma, tıklama yorumlayıcısı |
 | `games.js` | Oyun döngüsü: `beginGame`, `nextRound`, `respond`, `endGame` |
-| `new-games.js` | Sözel, uzamsal ve yeni işlem oyunları (7 oyun) |
+| `new-games.js` | Uzamsal ve yeni işlem oyunları (4 oyun) |
+| `kayit.js` | Yeni oyun ekleme kapısı: `oyunKaydet({…})` |
+| `sozel-oyunlar.js` | Kelime Avı, Hangisi Farklı?, Anlam Eşi; kayıt nesnesiyle eklenen ilk üç oyun |
 | `sozcukler.js` | Türkçe ve İngilizce sözcük takımları, `anlamYasakli` |
 | `listen-games.js` | Dinleme oyunları ve ses motoru |
 | `difficulty.js`, `balance.js`, `mobile.js` | Zorluk eğrileri, akış modu, telefon düzeni |
@@ -141,7 +143,7 @@ Bu oyunda iki ayrı hata yaşandı. İkisi de ekranda "bozuk" görünmediği iç
 
 **Birinci hata: iki doğru cevap (18 Aralık 2026).** "ZENGİN'in zıt anlamlısı" sorusunda doğru cevap YOKSUL iken FAKİR yanlış şık olarak çıkabiliyordu. `anlamYasakli(görev, sözcük)` şimdi o turda şık olamayacak sözcükleri verir: doğru cevabın bütün eş anlamlıları.
 
-**İkinci hata: aynı soru yeniden geliyordu (KIV-01, 24 Aralık 2026).** Her tur çifti bütün listeden seçiyordu. Türkçe listede 30 zıt ve 35 eş anlamlı çift var; 30 çiftten 10 kez rastgele seçersen en az birinin tekrarlanma olasılığı çok yüksektir. Denetimdeki ölçüm: 1. düzeyde oturumların %84'ünde tekrar.
+**İkinci hata: aynı soru yeniden geliyordu (KIV-01, 24 Aralık 2026).** Her tur çifti bütün listeden seçiyordu. O gün Türkçe listede 30 zıt ve 35 eş anlamlı çift vardı; 30 çiftten 10 kez rastgele seçersen en az birinin tekrarlanma olasılığı çok yüksektir. Denetimdeki ölçüm: 1. düzeyde oturumların %84'ünde tekrar.
 
 ```js
 function anlamCifti(list){
@@ -155,17 +157,48 @@ function anlamCifti(list){
   return pair }
 ```
 
-- **Neden 20?** Oturum 10 tur, iki oturum 20 soru. 30 çiftlik listede 20'si dışarıda kalınca tam 10 yeni çift kalır: üç oturum üst üste hiç tekrar görmezsin. Sayıyı 30 yapsaydık dördüncü oturumda seçecek çift kalmazdı.
+- **Neden 20?** Oturum 10 tur, iki oturum 20 soru. Pencere 30 çiftlik eski listeye göre seçildi: 20'si dışarıda kalınca 10 yeni çift kalıyordu. Bugün en küçük düzey listesi 36 çift; pencere aynı kaldı.
 - **Liste biterse?** `yeni` boşsa `kalan`a, o da boşsa bütün listeye dönülür. Oyun hiçbir durumda durmaz.
 - **Türdeş oyunlar:** *Hangisi Farklı?* oyununda farklı sözcük, *Tahmin Ustası*'nda işlem de tekrarlanabiliyordu; aynı kural onlara da uygulandı. *Kelime Avı* baştan beri tekrarsızdı.
 
 **Yanlış / doğru.** "Son soruyu tekrar etme" demek yetmez; üç soru önceki yine gelir. Doğrusu, sorulanların listesini tutup seçimi kalanlardan yapmaktır. Depoda sayım yaparken de okutulan koli listeden düşer, akılda tutulmaz.
 
-### 5.3 Tıklamalar neden `data-onclick`?
+### 5.3 Sözcük havuzu ve üç zorluk (KIV-02)
+
+Denetimde Kelime Avı'nın 9-10. düzeyinde 20 sözcük vardı: oturum 6 tur olduğundan dört oturumda bitiyordu. Anlam Eşi'nde ise düzey artınca sözcük zorlaşmıyor, yalnız süre kısalıyordu.
+
+| | Önce (Türkçe) | Şimdi (Türkçe) | Şimdi (İngilizce) |
+| --- | --- | --- | --- |
+| Sözcük | 146 | 558 | 515 |
+| Eş anlamlı çift | 35 | 136 | 144 |
+| Zıt anlamlı çift | 30 | 121 | 125 |
+| Kelime Avı 9-10. düzey | 20 | 94 | 154 |
+
+- **Üç bölüm:** her listede sık, orta ve seyrek sözcükler ayrı satırdadır. Bölümleme wordfreq kullanım sıklığından çıktı; gazetede az geçen ama evde sık duyulan sözcükler (silgi, tava) elle öne alındı.
+- **Düzey → bölüm:** `sozcukZorlugu(oyun, düzey)` tek yerde söyler. Anlam Eşi 1-4. düzeyde sık, 10. düzeyde yalnız seyrek sözcük sorar.
+- **Çeldirici aynı türden:** sıfatın yanına sıfat, fiilin yanına fiil gelir. Eskiden "KOLAY" sorusunda OKUL gibi bir isim çıkabiliyor, biçimden eleniyordu.
+- **Birbirine karışan gruplar (`KARISIR`):** kürek hem alet hem spor sayılabilir; bu iki grup aynı turda buluşmaz.
+
+**Dersi:** havuzu büyütmek ikinci doğru cevap tehlikesini de büyütür. Bu yüzden `BENZER` kümeleri de büyüdü ve test iki yönü denetler: çeldiricide doğru cevap olmasın, zıt iki sözcük aynı kümeye düşmesin.
+
+### 5.4 Yeni oyun nasıl eklenir? (KIV-03)
+
+Eski dosyalar ortak işlevleri üst üste sarar: `art` 9, `nextRound` 9, `difficultySummary` 11 kez tanımlıdır ve son yüklenen kazanır. Yeni oyun bu zinciri uzatmaz, tek nesneyle kaydolur:
+
+```js
+oyunlariEkle({ tanim:{id, name, cat, kind, rounds, desc, instruction}, eklendi:'2026-12-24',
+  rehber:[…3 adım], ozet:n=>…, kur:a=>…, sanat:c=>… });
+```
+
+`kur` turu kurup çizer; puanlama ortak `respond` işlevindedir. Eksik alan ya da aynı kimlik açılışta hata verir. Eski oyunlar toplu taşınmadı; bir oyuna dokunulduğunda o oyun taşınır.
+
+**Sessiz hatanın önü:** `tests/yuk_sirasi_test.cjs` hangi işlevin hangi dosyalarda sırayla tanımlandığını `tests/yuk-sirasi.json` ile karşılaştırır. Dosya sırası değişirse ya da biri zincire yeni halka eklerse CI kırmızı olur.
+
+### 5.5 Tıklamalar neden `data-onclick`?
 
 HTML içine `onclick="…"` yazmak kolaydır ama tarayıcıya "sayfanın içindeki her kodu çalıştır" izni vermeni gerektirir. O izin açıkken sayfaya sızan bir metin de kod olarak çalışabilir. Aralık 2026'da 208 satır içi işleyici `data-onclick` özniteliğine çevrildi. `app.js` içindeki küçük yorumlayıcı bu metni okur ve yalnız belli kalıpları kabul eder: adı bilinen bir işlev, sayı, tırnaklı metin, `this.value`. Tanımadığı kalıbı çalıştırmaz, konsola yazar. Böylece içerik güvenlik politikasında (CSP) `'unsafe-inline'` kalmadı; CI geri gelirse kırmızı olur.
 
-### 5.4 Yeni sürüm kullanıcıya nasıl ulaşıyor?
+### 5.6 Yeni sürüm kullanıcıya nasıl ulaşıyor?
 
 Telefona kurulan uygulama dosyaları kendi kopyasından açar. Kopyanın adı değişmezse kullanıcı aylarca eski sürümde kalır. `tools/sw-surum.mjs` bütün uygulama dosyalarının özetini alır, ilk 12 karakterini `sw.js` içindeki ada yazar:
 
@@ -175,7 +208,7 @@ const cacheName = `${cachePrefix}1bf363ee8700`;   // tek harf değişse bu ad da
 
 Tarayıcı `sw.js`'in değiştiğini görür, yeni kopyayı arka planda indirir ve "Yeni sürüm hazır" der. Oyun sürerken güncelleme düğmesi çalışmaz; önce oyunu bitirmen istenir. Kayıtlar başka yerde (`localStorage`) durduğu için güncelleme onlara dokunmaz.
 
-### 5.5 Sesler nereden geliyor?
+### 5.7 Sesler nereden geliyor?
 
 Dinleme oyunlarında ses dosyası yok. `listen-games.js` notaları tarayıcının ses motoruyla (Web Audio) üretir. İndirme olmaz, çevrimdışı çalışır. Bedeli: telefon sessizdeyken ses gelmeyebilir. Bu yüzden oyun penceresinde **Sesi dene** düğmesi var ve günün karışımına sesli oyun konmaz.
 
@@ -183,11 +216,12 @@ Dinleme oyunlarında ses dosyası yok. `listen-games.js` notaları tarayıcını
 
 | İstek | Nereye bakılır | Sonra |
 | --- | --- | --- |
-| Bir oyunun açıklaması | `content.js` (GUIDE) ya da `new-games.js` (NEW_GUIDE) | Aynı metin `i18n-en.js`'te de değişir |
-| Eş ya da zıt anlamlı çift ekleme | `sozcukler.js` → `SYNONYMS`, `ANTONYMS` (iki dil ayrı) | `node tests/anlam_test.cjs` |
-| Kelime Avı sözcüğü | `sozcukler.js` → `WORD_CATS`; aynı harflerle başka sözcük kuruluyorsa `ANAGRAM_ALT` | `node tests/anagram_test.cjs` |
+| Bir oyunun açıklaması | `content.js` (GUIDE), `new-games.js` (NEW_GUIDE) ya da oyunun kaydı (`rehber`) | Aynı metin `i18n-en.js`'te de değişir |
+| Eş ya da zıt anlamlı çift ekleme | `sozcukler.js` → `ES`, `ZIT` (iki dil, üç zorluk); yakın anlamlısı varsa `BENZER` | `node tests/anlam_test.cjs`, `node tests/sozcuk_havuzu_test.cjs` |
+| Kelime Avı sözcüğü | `sozcukler.js` → `WORD_CATS`; aynı harflerle başka sözcük kuruluyorsa `ANAGRAM_ALT` | `node tests/anagram_test.cjs`, `node tests/sozcuk_havuzu_test.cjs` |
+| Yeni oyun | `oyunlariEkle({…})`, örnek `sozel-oyunlar.js` | Yeni dosyaysa `node tests/yuk_sirasi_test.cjs --yaz` ve JSON farkını oku |
 | Düzeyde geçme sınırı | `games.js` → `endGame` (.85 / .55), metni `content.js` → `LEVEL_RULE` | README'deki "Düzeyler ve yıldızlar" |
-| Tekrarsız soru penceresi | `new-games.js` → `ANLAM_GECMIS`. Listenin en küçüğünden (30) 10 eksiği geçme | `python3 tests/tekrar_test.py` |
+| Tekrarsız soru penceresi | `sozel-oyunlar.js` → `ANLAM_GECMIS`. En küçük düzey listesinden (36) 10 eksiği geçme | `python3 tests/tekrar_test.py` |
 | Renk ve yazı boyutu | `style.css` | `tests/erisilebilirlik_test.py` karşıtlığı ölçer |
 | Yeni betik dosyası | `index.html` sırası **ve** `sw.js` → `core` | Unutulursa `sw-surum.mjs --check` kırmızı |
 
@@ -216,6 +250,9 @@ CI her PR'da `.github/workflows/kontroller.yml` dosyasını koşar:
 | `tests/tekrar_test.py` | Aynı soru bir oturumda iki kez geliyor |
 | `tests/iki_sekme_test.py` | İkinci sekme ilerlemeyi siliyor |
 | `tests/anlam_test.cjs`, `tests/anagram_test.cjs` | İki doğru cevap; geçerli sözcük yanlış sayılıyor |
+| `tests/sozcuk_havuzu_test.cjs` | Havuz bir düzeyde azalmış; üst düzey zorlaşmıyor; iki kategoride aynı sözcük |
+| `tests/yuk_sirasi_test.cjs` | Dosya sırası ya da bir işlevin son tanımı değişmiş |
+| `tests/ana_ekran_test.py` | Eski oyunda "YENİ" yazıyor; karışım kartının gerekçesi yanlış |
 | `tests/ekran/` | Ekrandaki sayılar, düzen, rastgele kullanım |
 
 Tekrar testi düzeltmeden önce kırmızıydı: Türkçe Anlam Eşi 1. düzeyde 40 oturumun 35'inde aynı soru iki kez geliyordu. Düzeltmeden sonraki gerçek çıktı:
@@ -244,11 +281,11 @@ Tekrar yok: 4 oyun, 10 düzey, iki dil, düzey başına 40 oturum.
 
 ## 10. Bilinen sınırlar ve sonraki adımlar
 
-- Sözcük listeleri küçük: Türkçede 30 zıt, 35 eş; İngilizcede 30 zıt, 32 eş çift. Dördüncü oturumda ilk çiftler geri gelir. **Şöyle daha iyi olur:** liste iki katına çıkarsa pencere de büyüyebilir.
+- Tekrarsızlık penceresi yalnız Anlam Eşi'nde oturumlar arası çalışır; Kelime Avı yalnız oturum içinde tekrar etmez. Havuz artık yeterli; istenirse aynı pencere ona da konabilir.
 - İlerleme cihazlar arasında kendiliğinden eşitlenmez. Hesap ve sunucu gerekir; bu sürümde bilerek yok.
 - Erişilebilirlik taraması her oyunun ilk turunu görür. Ekran okuyucuyla baştan sona oynanmış oyun yok (`DURUM.md`, sonraki adım).
 - Uygulama manifesti tek dildedir: İngilizce kullanan kişi de ana ekranda Türkçe açıklama görür.
-- Dosyaların birbirini sarması yeni geleni yorar; sadeleştirme README'de bekleyen iş olarak yazılı.
+- Dosyaların birbirini sarması yeni geleni yorar; yeni oyunlar kayıt nesnesiyle ekleniyor (5.4), eskiler dokunuldukça taşınıyor.
 
 **Ya şöyle olsaydı?** *Aynı anda 1.000 kişi oynasa:* oyun mantığı oynayanın cihazında çalışır, Cloudflare yalnız dosya verir. *Oyuncunun geçmişi 10 kat büyüse:* en çok 500 kayıt tutulur, fazlası eskiden başlayarak düşer. *Ölçüm servisi kapansa:* betik yüklenmez, oyunlar çalışmaya devam eder.
 
@@ -270,13 +307,13 @@ Tekrar yok: 4 oyun, 10 düzey, iki dil, düzey başına 40 oturum.
 
 <details><summary>10 turun 8'i doğru. Düzey ne olur, kaç yıldız alırsın?</summary>0,80: düzey değişmez (0,55 ile 0,85 arası). %60'ı geçtiği için bir yıldız.</details>
 
-<details><summary><code>ANLAM_GECMIS</code> neden 30 değil 20?</summary>Zıt anlam listesinde 30 çift var. 30'u da dışarıda kalırsa seçecek yeni çift kalmaz, kural kendini devre dışı bırakır.</details>
+<details><summary><code>ANLAM_GECMIS</code> neden 30 değil 20?</summary>Pencere seçildiğinde zıt anlam listesinde 30 çift vardı. 30'u da dışarıda kalırsa seçecek yeni çift kalmaz, kural kendini devre dışı bırakır.</details>
 
 <details><summary>Yeni bir betik ekledin, bilgisayarda çalışıyor ama uçak modunda oyun açılmıyor. Neden?</summary>Dosya <code>sw.js</code> içindeki <code>core</code> listesinde yok; cihazdaki kopyaya girmemiş.</details>
 
 <details><summary>Renk adlarını tanımda çevirsek ne bozulurdu?</summary>Renk Çatışması ekrandaki adı koddaki adla karşılaştırıyor. Biri çevrilip öbürü çevrilmezse doğru cevap yanlış sayılır. Bu yüzden çeviri en sonda, bir kez yapılır.</details>
 
-**Bozarak öğren (yerel kopyada).** `new-games.js` içinde `const pair=anlamCifti(list)` yerine `const pair=pick(list)` yaz, `python3 tests/tekrar_test.py` çalıştır. Hangi düzeyde kaç oturumun tekrar ettiğini satır satır görürsün. Sonra geri al.
+**Bozarak öğren (yerel kopyada).** `sozel-oyunlar.js` içinde `const pair=anlamCifti(list)` yerine `const pair=pick(list)` yaz, `python3 tests/tekrar_test.py` çalıştır. Hangi düzeyde kaç oturumun tekrar ettiğini satır satır görürsün. Sonra geri al.
 
 **Kendi cümlenle anlat:** Sarmalayan dosyalar neden hem kolaylık hem dert? Yeni sürüm telefona nasıl ulaşıyor?
 
@@ -297,6 +334,7 @@ Tekrar yok: 4 oyun, 10 düzey, iki dil, düzey başına 40 oturum.
 
 | Tarih | Değişiklik |
 | --- | --- |
+| 24 Aralık 2026 | Sözcük havuzu yaklaşık dört katı ve üç zorluklu (KIV-02); yeni oyun kayıt nesnesi ve yük sırası testi (KIV-03); "YENİ" etiketi tarihli (KIV-04); karışım kartında gerekçe satırı (KIV-05) |
 | 24 Aralık 2026 | Rehber yazıldı. KIV-01: aynı soru bir oturumda iki kez gelmiyor (Anlam Eşi, Hangisi Farklı?, Tahmin Ustası); `tests/tekrar_test.py` |
 | 24 Aralık 2026 | Kısa ekranda yan çubuk kendi içinde kayıyor (#40) |
 | 22 Aralık 2026 | Kelime Avı: aynı harflerle kurulan başka geçerli sözcük kabul ediliyor (#35) |

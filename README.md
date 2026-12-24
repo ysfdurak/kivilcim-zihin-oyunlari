@@ -106,7 +106,7 @@ HTTPS üzerinden ilk açılışta çevrimdışı dosyalar hazırlanır. Destekle
 - `catalog.js` ile oyun modülleri oyun kataloğunu ve kurallarını içerir. Sonraki dosyalar önceki fonksiyonları sarmalayarak genişletir; yükleme sırası `index.html` içindeki sıradır.
 - `i18n.js`, `i18n-en.js`, `sozcukler.js` ve `ceviri-son.js` İngilizce sürümü yönetir (yukarıdaki “İngilizce sürüm” bölümü).
 - `content.js` oyuncuya görünen metinlerin tek kaynağıdır: oyun açıklamaları, “nasıl oynanır” adımları, düzey özetleri, yıldızlar, deneme turu ve ana sayfa. Bir oyunun metnini değiştirmek için önce buraya bak.
-- `new-games.js` Sözel, Uzamsal ve yeni İşlem oyunlarını içerir.
+- `new-games.js` Uzamsal ve yeni İşlem oyunlarını, `sozel-oyunlar.js` Sözel oyunları içerir. Yeni oyun `kayit.js`'teki `oyunKaydet({…})` ile eklenir; `tests/yuk_sirasi_test.cjs` dosya sırasını korur.
 - `more-games.js` Sıra Avı, Şifre Kırıcı, Işıkları Söndür ve Sayı Yerleştir oyunlarını içerir.
 - `difficulty.js` üst düzey zorluk eğrilerini içerir.
 - `listen-games.js` Dinleme kategorisini ve ses motorunu içerir.

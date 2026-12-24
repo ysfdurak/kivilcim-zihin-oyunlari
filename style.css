@@ -210,6 +210,7 @@ dialog details.customize[open]{padding-bottom:12px}
 /* Günün karışımı: süre, oyunlar ve ilk hareket tek bakışta okunsun (etiket 10 px'ten 15 px'e) */
 .dailyCard .eyebrow{font-size:12px;letter-spacing:.14em}
 .dailyCard p{font-size:14px;line-height:1.6;max-width:320px;color:#d3ddc6}
+.dailyCard .mixReason{margin-top:8px;font-weight:600;color:#f0dfb4}
 .dailyCard .primary{font-size:15px;font-weight:700;padding:12px 20px;min-height:48px}
 @media(max-width:520px){.dailyCard p{font-size:13.5px;max-width:300px}.dailyCard .primary{font-size:15px}}
 

@@ -35,7 +35,7 @@ def main():
     bulgu, hatalar = [], []
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=chrome) if chrome else p.chromium.launch()
-        c = b.new_context(viewport={'width': 1280, 'height': 900}, locale='en-GB')
+        c = b.new_context(viewport={'width': 1280, 'height': 900}, locale='en-GB', service_workers='block')  # worker'ın istekleri route'u atlar, canlı adrese gider
         c.add_init_script("try{localStorage.setItem('kivilcim-sade','1')}catch(e){}")
         c.route('**/*', yol)
         s = c.new_page()

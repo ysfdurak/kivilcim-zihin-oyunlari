@@ -38,7 +38,7 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=chrome) if chrome else p.chromium.launch()
         for dil in ('tr', 'en'):
-            c = b.new_context(viewport={'width': 1280, 'height': 900})
+            c = b.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block')  # worker'ın istekleri route'u atlar
             c.route('**/*', yol)
             s = c.new_page()
             s.on('pageerror', lambda e: sorun.append('sayfa hatası: ' + str(e)))
