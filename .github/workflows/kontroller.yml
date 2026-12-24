@@ -47,6 +47,9 @@ jobs:
         run: python3 tests/ingilizce_test.py "$(which google-chrome)"
       - name: Doğru yanıt iki dilde de doğru sayılır
         run: python3 tests/dogru_yanit_test.py "$(which google-chrome)"
+      - name: Aynı soru bir oturumda iki kez gelmez
+        # KIV-01 (Aralık 2026): Anlam Eşi 1. düzeyde oturumların %84'ünde aynı çifti yeniden soruyordu
+        run: python3 tests/tekrar_test.py "$(which google-chrome)"
       - name: İki sekmede ilerleme korunur
         # Tur 2 (19 Aralık 2026): son kaydeden sekme öbüründe oynanan oyunları siliyordu
         run: python3 tests/iki_sekme_test.py "$(which google-chrome)"
