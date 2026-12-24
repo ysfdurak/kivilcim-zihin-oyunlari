@@ -33,7 +33,7 @@ KUR = """() => { window.__sonuc = []; const f = finishRound;
 
 
 def oyna(b, dil):
-    c = b.new_context(viewport={'width': 1280, 'height': 900}, bypass_csp=True)   # wait_for_function dizesi CSP'de eval sayılır
+    c = b.new_context(viewport={'width': 1280, 'height': 900}, bypass_csp=True, service_workers='block')   # worker'ın istekleri route'u atlar, canlı adrese gider; wait_for_function dizesi CSP'de eval sayılır
     c.route('**/*', yol)
     s = c.new_page()
     hatalar = []
