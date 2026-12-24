@@ -230,3 +230,7 @@ dialog details.customize[open]{padding-bottom:12px}
 /* Açılış: HTML’deki ilk ekran betikler gelene kadar yer tutar; altbilgi içerik dolunca kaymasın (kayma ölçümü, 20 Aralık 2026) */
 #main:has(> [data-ilk]){min-height:100vh}
 [data-geri-bildirim-yer]{display:inline-flex;width:40px;height:40px;flex:none}
+
+/* Kısa ekranda (küçük dizüstü, yakınlaştırma) yan çubuk kendi içinde kayar; alttaki "Karışımımı oluştur" düğmesi ekranın dışında
+   kalıyordu (24 Aralık 2026) */
+@media(min-width:801px){.sidebar{overflow-y:auto;overscroll-behavior:contain}.sidebar>*{flex-shrink:0}}
