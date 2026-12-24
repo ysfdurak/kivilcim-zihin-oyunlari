@@ -21,7 +21,7 @@ Tek bir oyun seçebilir, üç oyunluk günlük seansı oynayabilir veya favorile
 İşlem alanına Tahmin Ustası ve Kasa Başı eklendi. Süre baskısı olmayan oyunlar **☾ Sakin** filtresinde toplanır.
 
 
-**Projeyi anlatırken:** Mülakatta sorulabilecek 10 soru, kısa cevaplar ve verilen kararlar (sorun → karar → bedel): [docs/MULAKAT.md](docs/MULAKAT.md).
+**Projeyi anlatırken:** Mülakatta sorulabilecek 10 soru, kısa cevaplar ve verilen kararlar (sorun → karar → bedel): [docs/MULAKAT.md](docs/MULAKAT.md). Uygulamanın içeride nasıl çalıştığı, kod turu ve sınırları: [docs/PROJE.md](docs/PROJE.md).
 
 ## İngilizce sürüm (Aralık 2026)
 
