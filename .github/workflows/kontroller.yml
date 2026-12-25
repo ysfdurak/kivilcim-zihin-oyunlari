@@ -64,6 +64,10 @@ jobs:
         run: node tests/yuk_sirasi_test.cjs
       - name: Ana ekranda "yeni" etiketi ve karışım gerekçesi
         run: python3 tests/ana_ekran_test.py "$(which google-chrome)"
+      # Günün karışımı tarihe bağlı: 25 Aralık 2026'da yalnız bazı günler açılışta hata veriyordu, PR günü görünmedi.
+      # Açılış 60 günde (boş ve eski kayıtla) ve her oyun iki ekranda açılır; konsol ya da sayfa hatası kırmızı.
+      - name: Açılışta ve her oyunda konsol hatası yok (60 gün, eski kayıt)
+        run: python3 tests/konsol_test.py "$(which google-chrome)"
       - name: Ekran testleri (ortak araç; sayılar, düzen, iki dil, yedek dosyası, rastgele kullanım)
         run: |
           python -m playwright install --with-deps chromium
