@@ -19,7 +19,12 @@ CHROME = sys.argv[1] if len(sys.argv) > 1 else '/usr/bin/google-chrome'
 KAYIT = {"history": [{"game": "test", "score": 42}], "favorites": ["x"], "levels": {}, "relaxed": False, "custom": []}
 
 
-def senaryo(surum_guncellenir: bool):
+# Kurulum, register() yanıtı sayfaya ulaşmadan başlar: 'updatefound' olayı dinleyici eklenmeden geçmiş olur
+ERKEN = '''(() => { const k = navigator.serviceWorker, r = k.register.bind(k);
+  k.register = async (...a) => { const reg = await r(...a); if (k.controller) { reg.update().catch(() => {}); for (let i = 0; i < 2000 && !reg.installing && !reg.waiting; i++) await new Promise(c => setTimeout(c, 1)); window.__ERKEN = !!reg.installing; } return reg; }; })()'''
+
+
+def senaryo(surum_guncellenir: bool, erken: bool = False):
     site = tempfile.mkdtemp(prefix='kivilcim-sw-')
     shutil.copytree(REPO, site, dirs_exist_ok=True, ignore=shutil.ignore_patterns('.git', 'tests'))
     if not surum_guncellenir:
@@ -50,12 +55,16 @@ def senaryo(surum_guncellenir: bool):
             if surum_guncellenir:
                 subprocess.run(['node', f'{site}/tools/sw-surum.mjs'], check=True, capture_output=True)
 
+            if erken:
+                sayfa.add_init_script(ERKEN)
             sayfa.reload()
             try:
                 sayfa.wait_for_selector('#updateBanner', timeout=20000)
                 bildirim = True
             except Exception:
                 bildirim = False
+            if erken and not sayfa.evaluate('window.__ERKEN===true'):
+                sys.exit('HATA: erken kurulum senaryosu kurulamadı, test bir şey ölçmüyor')
             if bildirim:
                 with sayfa.expect_navigation():
                     sayfa.click('#updateBanner button:has-text("Şimdi güncelle")')
@@ -78,7 +87,12 @@ print(f'Sabit sürüm (eski davranış): bildirim={eski[0]} yeni kod={eski[1]} k
 yeni = senaryo(True)
 print(f'İçerikten sürüm:             bildirim={yeni[0]} yeni kod={yeni[1]} kayıt korundu={yeni[2]}')
 
+erken = senaryo(True, erken=True)
+print(f'Kurulum erken başlarsa:      bildirim={erken[0]} yeni kod={erken[1]} kayıt korundu={erken[2]}')
+
 hatalar = []
+if not all(erken):
+    hatalar.append('kurulum dinleyiciden önce başlayınca güncelleme bildirimi kaçtı')
 if not all(yeni):
     hatalar.append('içerikten üretilen sürümle güncelleme akışı çalışmadı')
 if eski[1]:
