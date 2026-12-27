@@ -53,6 +53,9 @@ jobs:
       - name: İki sekmede ilerleme korunur
         # Tur 2 (19 Aralık 2026): son kaydeden sekme öbüründe oynanan oyunları siliyordu
         run: python3 tests/iki_sekme_test.py "$(which google-chrome)"
+      - name: Seri, oynanan gün ve oyun sayısı geçmiş sınırından etkilenmez
+        # Zor veri turu 27 Aralık 2026 (icerik-01, K2): seri son 500 kayıttan sayılıyordu; günde 3 oyunda 167. günde takılıyordu
+        run: python3 tests/seri_test.py "$(which google-chrome)"
       - name: Anlam Eşi tek doğru cevap
         # Ön test 18 Aralık 2026: zıt anlam turunda cevabın eş anlamlısı çeldirici çıkıp yanlış sayılıyordu
         run: node tests/anlam_test.cjs && node tests/anagram_test.cjs

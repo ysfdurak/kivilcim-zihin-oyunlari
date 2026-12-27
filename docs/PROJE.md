@@ -94,13 +94,15 @@ Tek kayıt, tek anahtar. `localStorage['kivilcim-v1']` içindeki nesne:
 | Alan | İçerik | Örnek |
 | --- | --- | --- |
 | `history` | Bitirilen oyunlar, en çok son 500 | `{id:'meaning', level:7, quality:1, label:'10 / 10 doğru', date:'2026-12-24', …}` |
+| `gunler` | Oyun oynanan günler, gün başına tek kayıt, kırpılmaz; seri ve "Oyun oynanan gün" buradan sayılır | `['2026-12-23','2026-12-24']` |
+| `toplamOyun` | Tamamlanan oyun sayısı (geçmiş kırpılsa da artar) | `612` |
 | `levels` | Oyun başına önerilen düzey | `{meaning: 8, grid: 4}` |
 | `favorites` | Kalplenen oyunlar | `['meaning','route']` |
 | `custom` | Kendi üçlü karışımın | üç oyun kimliği |
 | `relaxed` | Rahat mod: süre sınırı kalkar | `false` |
 | `anlamSon` | Anlam Eşi'nin son 20 sorusu | `['ISLAK/KURU', …]` |
 
-**Neden 500 kayıt?** Tarayıcı deposu sınırlıdır ve her bitişte nesnenin tamamı yeniden yazılır. Yıldızlar da bu geçmişten hesaplanır; 500'den eski bir rekor listeden düşünce yıldızı da düşer.
+**Neden 500 kayıt?** Tarayıcı deposu sınırlıdır ve her bitişte nesnenin tamamı yeniden yazılır. Yıldızlar da bu geçmişten hesaplanır; 500'den eski bir rekor listeden düşünce yıldızı da düşer. Seri, oynanan gün ve tamamlanan oyun sayısı ise bu listeden SAYILMAZ (27 Aralık 2026: günde 3 oyunda seri 167. günde takılıyordu); `gunler` ve `toplamOyun` alanlarından okunur, eski kayıt açılışta kendiliğinden geçirilir (`app.js` › `ozetHazirla`, test: `tests/seri_test.py`).
 
 **İki sekme sorunu.** Aynı tarayıcıda iki sekme açıkken son kaydeden sekme, öbüründe oynananları siliyordu (19 Aralık 2026'da düzeltildi). Şimdi bir sekme kaydedince öbürü `storage` olayıyla haber alır ve iki kaydı birleştirir: geçmişin birleşimi, düzeyin yükseği, favorilerin birleşimi. Koruyan test: `tests/iki_sekme_test.py`.
 
