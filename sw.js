@@ -1,7 +1,7 @@
 // Resolve assets against the installation scope, including GitHub Pages project paths.
 const scope = new URL(self.registration.scope);
 const cachePrefix = `kivilcim:${scope.pathname}:`;
-const cacheName = `${cachePrefix}8fd02e05d777`;
+const cacheName = `${cachePrefix}50e3738ed3be`;
 const shell = scope.href;
 const index = new URL('index.html', scope).href; // Cloudflare './' adresine yönlendirir; önbellekte yalnız './' durur
 const shellUrls = new Set([shell, index]);
@@ -12,6 +12,7 @@ const core = [
   'revamp.js', 'memory-plus.js', 'content.js', 'new-games.js', 'kayit.js', 'sozel-oyunlar.js', 'more-games.js', 'difficulty.js', 'listen-games.js', 'sade-baslangic.js', 'platform.js', 'ceviri-son.js', 'pwa.js', 'olcum.js', 'geri-bildirim.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
   'icons/apple-touch-icon.png',
+  'fonts/dm-sans-latin-wght-normal.woff2', 'fonts/dm-sans-latin-ext-wght-normal.woff2',
 ].map(path => new URL(path, scope).href);
 const coreUrls = new Set(core);
 

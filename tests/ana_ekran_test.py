@@ -26,6 +26,9 @@ def main():
             s.on('pageerror', lambda e: sorun.append('sayfa hatası: ' + str(e)))
             s.goto(BASE + '?lang=' + dil)
             s.wait_for_timeout(900)
+            # Gövde yazı tipi siteden gelir (28 Aralık 2026): yalnız adla çağrılınca çoğu cihazda yedek yazı görünüyordu.
+            if not s.evaluate("() => [...document.fonts].some(f => f.family.replace(/[\"']/g, '') === 'DM Sans' && f.status === 'loaded')"):
+                sorun.append(f'{dil}: DM Sans siteden yüklenmedi (fonts/ ya da @font-face eksik)')
 
             def satir(gecmis):
                 """gecmis: karışımdaki becerilerin kaç gün önce çalışıldığı; 'hafiza' bugünkü tek oyun."""
@@ -54,6 +57,29 @@ def main():
                 if (f'>{m["yeni"]}<' in html) != var:
                     sorun.append(f'{dil}: {gun} gün önce eklenen oyunda etiket {"yok" if var else "var"}')
             c.close()
+
+        # Karışım kartı her gün aynı yükseklikte (27 Aralık 2026): adlar ve gerekçe satır sayısını değiştirince kart ve altındaki
+        # bölüm her gün kayıyordu; görsel fark testi bunu "yayın değişmeden değişti" diye iki gece bildirdi. DM Sans yüklü olmayan
+        # cihazdaki yedek yazıyla (GitHub makinesindeki gibi) masaüstü ve telefonda 60 gün denenir.
+        import datetime
+        for dil in BEKLENEN:
+            for genislik in (1280, 768, 390):
+                c = b.new_context(viewport={'width': genislik, 'height': 800}, service_workers='block', timezone_id='Europe/Istanbul')
+                c.route('**/*', yol)
+                s = c.new_page()
+                s.clock.set_fixed_time(datetime.datetime(2026, 12, 1, 6, tzinfo=datetime.timezone.utc))
+                s.goto(BASE + '?lang=' + dil)
+                s.wait_for_timeout(600)
+                s.add_style_tag(content='*{font-family:"DejaVu Sans",sans-serif!important}')
+                boylar = {}
+                for gun in range(60):
+                    s.clock.set_fixed_time(datetime.datetime(2026, 12, 1, 6, tzinfo=datetime.timezone.utc) + datetime.timedelta(days=gun))
+                    boy = s.evaluate("() => { user.history = []; renderHome(); return Math.round(document.querySelector('.dailyCard').getBoundingClientRect().height) }")
+                    boylar.setdefault(boy, s.locator('.dailyCard p').first.inner_text().split('\n')[0])
+                if len(boylar) > 1:
+                    sorun.append(f'{dil} {genislik} px: karışım kartının yüksekliği güne göre değişiyor: '
+                                 + '; '.join(f'{k} px ({v})' for k, v in sorted(boylar.items())))
+                c.close()
         b.close()
     if sorun:
         print('\n'.join(sorun))
