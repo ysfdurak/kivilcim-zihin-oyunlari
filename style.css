@@ -211,6 +211,9 @@ dialog details.customize[open]{padding-bottom:12px}
 .dailyCard .eyebrow{font-size:12px;letter-spacing:.14em}
 .dailyCard p{font-size:14px;line-height:1.6;max-width:320px;color:#d3ddc6}
 .dailyCard .mixReason{margin-top:8px;font-weight:600;color:#f0dfb4}
+/* Günün karışımı her gün başka oyun adlarıyla gelir; adlar ve gerekçe satır sayısını değiştirince kart ve altındaki bölüm her gün
+   20-40 px kayıyordu (27 Aralık 2026, görsel fark testi; DM Sans yüklü olmayan cihazda daha sık). Satırlar en uzun hâle göre ayrılır. */
+.dailyCard p:not(.mixReason){min-height:4.8em}.dailyCard .mixReason{min-height:3.2em}
 .dailyCard .primary{font-size:15px;font-weight:700;padding:12px 20px;min-height:48px}
 @media(max-width:520px){.dailyCard p{font-size:13.5px;max-width:300px}.dailyCard .primary{font-size:15px}}
 
