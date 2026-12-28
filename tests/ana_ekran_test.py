@@ -26,6 +26,9 @@ def main():
             s.on('pageerror', lambda e: sorun.append('sayfa hatası: ' + str(e)))
             s.goto(BASE + '?lang=' + dil)
             s.wait_for_timeout(900)
+            # Gövde yazı tipi siteden gelir (28 Aralık 2026): yalnız adla çağrılınca çoğu cihazda yedek yazı görünüyordu.
+            if not s.evaluate("() => [...document.fonts].some(f => f.family.replace(/[\"']/g, '') === 'DM Sans' && f.status === 'loaded')"):
+                sorun.append(f'{dil}: DM Sans siteden yüklenmedi (fonts/ ya da @font-face eksik)')
 
             def satir(gecmis):
                 """gecmis: karışımdaki becerilerin kaç gün önce çalışıldığı; 'hafiza' bugünkü tek oyun."""
