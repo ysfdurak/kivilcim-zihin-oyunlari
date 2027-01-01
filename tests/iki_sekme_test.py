@@ -34,8 +34,21 @@ def main():
         bb.wait_for_timeout(300)
         bb.evaluate("() => favorite('iki-sekme-fav')"); bb.wait_for_timeout(300)
         son = json.loads(a.evaluate("() => localStorage.getItem('kivilcim-v1')") or '{}')
+        # Çıkarılan favori ve açılan Rahat mod (1 Ocak 2027): öbür sekme bir oyun bitirince favori geri geliyor, mod kapanıyordu.
+        sorun = []
+        oku = lambda: a.evaluate("() => { const u = JSON.parse(localStorage.getItem('kivilcim-v1')); return [u.favorites, u.relaxed, u.custom] }")
+        oyna = lambda s: (s.evaluate("() => { gecmiseYaz({id: GAMES[1].id, date: today(), at: Date.now(), level: 1}); save(); }"), s.wait_for_timeout(200))
+        def yap(s, betik): s.evaluate('() => {' + betik + '}'); s.wait_for_timeout(200)
+        yap(a, "favorite('grid'); setPref('relaxed', true); user.custom = ['grid', 'stroop', 'nback']; save()"); yap(a, "favorite('grid'); user.custom = ['grid', 'stroop', 'change']; save()"); oyna(bb)
+        if oku() != [['iki-sekme-fav'], True, ['grid', 'stroop', 'change']]: sorun.append(f'favori, Rahat mod ya da karışım eskiye döndü: {oku()}')
+        yap(bb, "favorite('stroop'); setPref('relaxed', false)"); oyna(a)
+        if oku()[:2] != [['iki-sekme-fav', 'stroop'], False]: sorun.append(f'öbür sekmedeki yeni seçim kalmadı: {oku()}')
+        a.reload(); a.wait_for_timeout(1500)
+        if a.evaluate("[user.favorites, user.relaxed]") != [['iki-sekme-fav', 'stroop'], False]: sorun.append('yenileyince seçim değişti')
+        # zamanı olmayan eski kayıt: listeler birleşir, hiçbiri kaybolmaz
+        eski = a.evaluate("() => { user = {history: [], favorites: ['a'], levels: {}, relaxed: true, custom: []}; kayitBirlestir({history: [], favorites: ['b'], levels: {}, relaxed: false}); return [user.favorites, user.relaxed] }")
+        if eski != [['a', 'b'], True]: sorun.append(f'eski kayıt birleşmesi değişti: {eski}')
         b.close()
-    sorun = []
     if not any(h.get('id') == 'iki-sekme-a' for h in son.get('history', [])):
         sorun.append('B sekmesinin kaydı A sekmesinde oynanan oyunu sildi')
     if (son.get('levels') or {}).get('iki-sekme-a') != 4:
