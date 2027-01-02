@@ -61,6 +61,8 @@ jobs:
       - name: Yük sırası ve son tanımlar sabit
         # KIV-03 (Aralık 2026): 70 işlev birden çok dosyada yeniden tanımlı; sıra değişirse oyun sessizce eski hâline döner
         run: node tests/yuk_sirasi_test.cjs
+      - name: Sitede yazan sayılar içerikle aynı
+        run: node tools/sayilar.cjs --kontrol # sitede yazan sayılar (sayilar.json) içerikten; gerideyse node tools/sayilar.cjs (2 Ocak 2027)
       - name: Ana ekranda "yeni" etiketi ve karışım gerekçesi
         run: python3 tests/ana_ekran_test.py "$(which google-chrome)"
       # Günün karışımı tarihe bağlı: 25 Aralık 2026'da yalnız bazı günler açılışta hata veriyordu, PR günü görünmedi.
