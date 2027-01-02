@@ -104,7 +104,7 @@ Tek kayıt, tek anahtar. `localStorage['kivilcim-v1']` içindeki nesne:
 
 **Neden 500 kayıt?** Tarayıcı deposu sınırlıdır ve her bitişte nesnenin tamamı yeniden yazılır. Yıldızlar da bu geçmişten hesaplanır; 500'den eski bir rekor listeden düşünce yıldızı da düşer. Seri, oynanan gün ve tamamlanan oyun sayısı ise bu listeden SAYILMAZ (27 Aralık 2026: günde 3 oyunda seri 167. günde takılıyordu); `gunler` ve `toplamOyun` alanlarından okunur, eski kayıt açılışta kendiliğinden geçirilir (`app.js` › `ozetHazirla`, test: `tests/seri_test.py`).
 
-**İki sekme sorunu.** Aynı tarayıcıda iki sekme açıkken son kaydeden sekme, öbüründe oynananları siliyordu (19 Aralık 2026'da düzeltildi). Şimdi bir sekme kaydedince öbürü `storage` olayıyla haber alır ve iki kaydı birleştirir: geçmişin birleşimi, düzeyin yükseği, favorilerin birleşimi. Koruyan test: `tests/iki_sekme_test.py`.
+**İki sekme sorunu.** Aynı tarayıcıda iki sekme açıkken son kaydeden sekme, öbüründe oynananları siliyordu (19 Aralık 2026'da düzeltildi). Şimdi bir sekme kaydedince öbürü `storage` olayıyla haber alır ve iki kaydı birleştirir: geçmişin birleşimi, düzeyin yükseği; favori, kendi karışımı ve tercihlerde son değiştirilen (`user.ayarZaman`, 1 Ocak 2027: çıkarılan favori geri geliyordu). Koruyan test: `tests/iki_sekme_test.py`.
 
 ## 5. Kod turu
 
